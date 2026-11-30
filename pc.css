@@ -17,13 +17,6 @@
 
   /* calendário do mês: dias mais baixos (não ficam enormes em tela larga) */
   .cal-dia { aspect-ratio: auto; min-height: 46px; }
-
-  /* tela de perfil (menu próprio) */
-  .sidebar:has(.sidebar-nav) { margin: 12px 0 12px 12px; height: calc(100vh - 24px); height: calc(100dvh - 24px); width: 248px; }
-  .sidebar.collapsed:has(.sidebar-nav) { width: 76px; }
-  .nav-item { border-radius: 16px; }
-  .nav-item:hover { background: var(--pri-light); color: var(--tx); }
-  .nav-item.active { background: var(--pri); color: #fff; }
 }
 /* telas largas: usa o espaço; telas pequenas: cartões se reorganizam */
 @media (max-width: 1280px) and (min-width: 761px) { .dash-grid-extra { grid-template-columns: 1fr !important; } }

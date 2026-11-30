@@ -203,8 +203,11 @@
   .sidebar.recolhida .sb-grupo-cab { justify-content: center; }
   .sb-add { width: 24px; height: 24px; border-radius: 7px; background: var(--pri-light); color: var(--pri); display: flex; align-items: center; justify-content: center; flex-shrink: 0; text-decoration: none; }
   .sb-add svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2.4; }
-  .sidebar.recolhida .sb-add { display: none; }
-  .sb-pessoas-lista { overflow-y: auto; display: flex; flex-direction: column; gap: 2px; }
+  .sidebar.recolhida .sb-add { width: 32px; height: 32px; border-radius: 50%; margin: 0 auto; }
+  .sidebar.recolhida .sb-grupo-cab { padding: 0 0 8px; justify-content: center; }
+  .sidebar.recolhida .sb-pessoa { justify-content: center; padding: 8px 0; gap: 0; }
+  .sb-pessoas-lista { overflow-y: auto; overflow-x: hidden; scrollbar-width: none; display: flex; flex-direction: column; gap: 2px; }
+  .sb-pessoas-lista::-webkit-scrollbar { display: none; }
   .sb-pessoa { display: flex; align-items: center; gap: 12px; width: 100%; padding: 8px 10px; border: 0; background: transparent; border-radius: 10px; cursor: pointer; text-align: left; color: var(--tx); font: inherit; }
   .sb-pessoa:hover { background: var(--bg); }
   .pessoa-av { width: 32px; height: 32px; border-radius: 50%; background: var(--pri-light); color: var(--pri); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px; flex-shrink: 0; overflow: hidden; }
@@ -589,7 +592,7 @@
   .esc-tag { margin-left: auto; font-size: 10px; font-weight: 800; text-transform: uppercase; background: var(--pri); color: #fff; border-radius: 999px; padding: 2px 8px; flex-shrink: 0; }
   .esc-tag.conv { background: var(--mut); }
   .esc-setores { display: flex; gap: 6px; flex-wrap: wrap; margin: 0 0 12px; } .esc-setores:empty { display: none; }
-  .esc-tarefa { font-size: 14px; line-height: 1.4; white-space: pre-wrap; word-break: break-word; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .esc-tarefa { font-size: 14px; line-height: 1.4; white-space: pre-wrap; word-break: break-word; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
   .esc-tarefa.vazia { color: var(--mut); font-style: italic; }
   /* ===== paginação das FAAs ===== */
   .pager { display: flex; align-items: center; justify-content: center; gap: 6px; flex-wrap: wrap; margin-top: 14px; }
@@ -672,6 +675,12 @@
   @media (max-width: 720px) { .dash-metrics { grid-template-columns: 1fr 1fr !important; } .metric-card.grande { grid-column: 1 / -1; } }
   /* escala dentro do calendário semanal */
   .cs-esc-tit { margin: 8px 0 2px; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: var(--mut); }
+  .cal-grande .cal-semana { gap: 12px; } .cal-grande .cs-dia { min-height: 460px; padding: 12px; gap: 10px; } .cal-grande .cs-cab { font-size: 16px; }
+  .cal-grande .cal-esc { font-size: 14px; line-height: 1.35; padding: 8px 10px; } .cal-grande .cal-esc b { font-size: 14px; } .cal-grande .cs-esc-tit { font-size: 12px; }
+  #cal-card:not(.cal-grande) .cs-esc-tit, #cal-card:not(.cal-grande) .cs-esc-itens { display: none; }
+  #cal-card:not(.cal-grande) .cs-dia { min-height: 110px; }
+  .cs-esc-resumo { margin-top: 6px; padding: 4px 8px; border-radius: 8px; background: rgba(13,148,136,.13); color: var(--mut); font-size: 11px; font-weight: 800; cursor: pointer; }
+  .cal-grande .cs-esc-resumo { display: none; }
   .cal-esc { display: block; border-radius: 8px; padding: 5px 8px; background: rgba(13,148,136,.13); font-size: 12px; line-height: 1.25; }
   .cal-esc b { display: block; font-weight: 800; color: var(--tx); }
   .cal-esc span { color: var(--mut); font-weight: 600; }
@@ -874,10 +883,7 @@
         <span class="sb-item-tx">Escala</span>
         <span class="sb-badge" id="sb-escala-badge" hidden>0</span>
       </button>
-      <button type="button" class="sb-item" id="sb-cal" onclick="window.location.href='calendario.html'" title="Calendário">
-        <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M7 14h6M11 18h6"/></svg>
-        <span class="sb-item-tx">Calendário</span>
-      </button>
+      
     </nav>
 
     <div class="sb-pessoas">
@@ -1074,11 +1080,8 @@
               </div>
               <div class="cal-ctrl">
                 <button type="button" class="mini-btn" onclick="calHoje()">Hoje</button>
-                <div class="seg" id="cal-modo" hidden>
-                  <button type="button" data-m="mes" onclick="calModo('mes')">Mês</button>
-                  <button type="button" data-m="semana" onclick="calModo('semana')">Semana</button>
-                </div>
-                <button type="button" class="mini-btn pri" onclick="window.location.href='calendario.html'" title="Abrir o calendário completo">Ver mais</button>
+                <button type="button" class="mini-btn" id="cal-expandir" onclick="calExpandir()" title="Aumentar o calendário da semana">Expandir</button>
+                
               </div>
             </div>
             <div class="cal-legenda">
@@ -1463,6 +1466,7 @@ const escItens = t => String(t || '').split(/[\n;,]+/).map(x => x.trim()).filter
 const escDataHoje = () => { const d = new Date(), n = ['Domingo','Segunda-feira','Terça-feira','Quarta-feira','Quinta-feira','Sexta-feira','Sábado']; return n[d.getDay()] + ', ' + String(d.getDate()).padStart(2, '0') + '/' + String(d.getMonth() + 1).padStart(2, '0'); };
 
 const escPartes = s => { s = String(s || '').trim(); const k = s.indexOf(' · '); return k < 0 ? { t: s, f: '' } : { t: s.slice(0, k).trim(), f: s.slice(k + 3).trim() }; };
+const escTarefasDia = tipo => { const out = []; escEntradas(tipo).forEach(en => { const fs = String(en.f || '').split(';').map(t => t.trim()).filter(Boolean); (fs.length ? fs : String(en.t).split(';').map(t => t.trim()).filter(Boolean)).forEach(t => { if (!out.some(x => x.toLowerCase() === t.toLowerCase())) out.push(t); }); }); return out; };
 const escEntradas = s => String(s || '').split(' | ').map(x => x.trim()).filter(Boolean).map(escPartes).filter(x => x.t);
 let ESC_ALL = [], ESC_SETORES = [], ESC_SETOR = (function () { try { return localStorage.getItem('fluxo_esc_setor') || ''; } catch (e) { return ''; } })();
 function escSetor(id) { ESC_SETOR = id; try { localStorage.setItem('fluxo_esc_setor', id); } catch (e) {} renderEscalaHoje(); }
@@ -1478,7 +1482,7 @@ async function carregarEscalaHoje() {
   const man = (Array.isArray(a.data) ? a.data : []).filter(x => x.data === hoje), cic = (Array.isArray(b.data) ? b.data : []).filter(x => x.data === hoje);
   const chave = x => x.setor_id + '|' + String(x.nome).trim().toLowerCase(), mapa = new Map(), manKeys = new Set(man.map(chave));
   const pega = x => { const k = chave(x); if (!mapa.has(k)) mapa.set(k, { usuario: x.usuario || '', nome: x.nome, convidado: !!x.convidado, setor: x.setor, setor_id: x.setor_id, semana_nome: x.setor, minha_escala: true, eu: !!x.eu, troca: false, itens: [] }); return mapa.get(k); };
-  const itensDe = tipo => escEntradas(tipo).flatMap(en => en.f ? en.f.split(';').map(t => t.trim()).filter(Boolean).map(t => en.t + ' · ' + t) : [en.t]);
+  const itensDe = tipo => { const i = escTarefasDia(tipo); return i.length ? i : [String(tipo)]; };
   man.forEach(x => { itensDe(x.tipo).forEach(i => pega(x).itens.push(i)); });
   cic.filter(x => !manKeys.has(chave(x))).forEach(x => { itensDe(x.tipo).forEach(i => pega(x).itens.push(i)); });
   ESC_ALL = [...mapa.values()].map(p => Object.assign({}, p, { tarefas: p.itens.join('\n') })).sort((u, v) => ((v.eu ? 1 : 0) - (u.eu ? 1 : 0)) || String(u.setor).localeCompare(String(v.setor)) || String(u.nome).localeCompare(String(v.nome)));
@@ -1856,7 +1860,10 @@ function abrirRegistroCal(id) {
   if (item) item.scrollIntoView({ behavior: 'smooth', block: 'center' });
 }
 
+function calAplicarGrande() { const c = $('cal-card'), b = $('cal-expandir'); if (!c) return; let g = false; try { g = localStorage.getItem('fluxo_cal_grande') === '1'; } catch (e) {} c.classList.toggle('cal-grande', g); if (b) b.textContent = g ? 'Recolher' : 'Expandir'; }
+function calExpandir() { const c = $('cal-card'); if (!c) return; try { localStorage.setItem('fluxo_cal_grande', c.classList.contains('cal-grande') ? '0' : '1'); } catch (e) {} calAplicarGrande(); }
 function renderCalendarioDash() {
+  calAplicarGrande();
   const grid = $('cal-grid'); if (!grid) return;
   const hojeIso = isoHoje(), ref = CAL_REF, ano = ref.getFullYear(), mes = ref.getMonth();
 
@@ -1883,7 +1890,7 @@ function renderCalendarioDash() {
       const d = new Date(ini.getFullYear(), ini.getMonth(), ini.getDate() + i), iso = isoDe(d);
       const chips = (ped[iso] || []).map(r => '<button type="button" class="cal-chip ped' + (r.status === 'concluido' ? ' conc' : '') + '" data-id="' + r.id + '" title="Pedido: ' + esc(r.descricao) + '"><i></i><span>' + esc(r.descricao) + '</span></button>').join('')
         + (ven[iso] || []).map(r => '<button type="button" class="cal-chip ven" data-id="' + r.id + '" title="Vence: ' + esc(r.descricao) + '"><i></i><span>Vence: ' + esc(r.descricao) + '</span></button>').join('');
-      const doDia = ESC_SEM.lista.filter(x => x.data === iso), escDia = doDia.length ? '<div class="cs-esc-tit">Escala</div>' + doDia.map(x => '<div class="cal-esc" title="' + esc(x.nome + ' · ' + x.setor + ': ' + x.tipo) + '"><b>' + esc(x.eu ? 'Você' : String(x.nome).trim().split(' ')[0]) + ' <small style="font-weight:600;opacity:.75">· ' + esc(x.setor) + '</small></b><span>' + String(x.tipo).split(' | ').map(esc).join('<br>') + '</span></div>').join('') : '';
+      const doDia = ESC_SEM.lista.filter(x => x.data === iso), escDia = doDia.length ? '<div class="cs-esc-resumo" onclick="calExpandir()" title="Expandir para ver a escala">Escala · ' + doDia.length + (doDia.length === 1 ? ' pessoa' : ' pessoas') + '</div><div class="cs-esc-tit">Escala</div><div class="cs-esc-itens">' + doDia.map(x => '<div class="cal-esc" title="' + esc(x.nome + ' · ' + x.setor + ': ' + x.tipo) + '"><b>' + esc(x.eu ? 'Você' : String(x.nome).trim().split(' ')[0]) + ' <small style="font-weight:600;opacity:.75">· ' + esc(x.setor) + '</small></b><span>' + (escTarefasDia(x.tipo).map(esc).join('<br>') || 'Escalado') + '</span></div>').join('') + '</div>' : '';
       h += '<div class="cs-dia' + (iso === hojeIso ? ' hoje' : '') + '"><div class="cs-cab"><span>' + DIA_NOME[i] + '</span><b>' + d.getDate() + '</b></div><div class="cs-lista">' + (chips || '<span class="cs-vazio">—</span>') + escDia + '</div></div>';
     }
     grid.innerHTML = h; return;
@@ -2023,7 +2030,7 @@ function verificarLembretes() {
 }
 
 /* ===== busca geral (Ctrl+K) ===== */
-const PAGINAS = [['Calendário', 'calendario.html'], ['Escala', 'escala.html'], ['Perfil', 'perfil.html'], ['Pessoas e pedidos', 'perfil.html#pessoas'], ['Armazenamento', 'perfil.html#armazenamento']];
+const PAGINAS = [['Escala', 'escala.html'], ['Perfil', 'perfil.html'], ['Pessoas e pedidos', 'perfil.html#pessoas'], ['Armazenamento', 'perfil.html#armazenamento']];
 const normBusca = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 let BUSCA_I = 0, BUSCA_ITENS = [], BUSCA_EVT = null, tBusca = null, buscaSeq = 0;
 

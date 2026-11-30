@@ -117,90 +117,6 @@
     overflow: hidden;
   }
 
-  /* --- LAYOUT DA BARRA LATERAL (SIDEBAR) --- */
-  .sidebar {
-    width: 260px;
-    background: var(--sidebar-bg);
-    border-right: 1px solid var(--bd);
-    display: flex;
-    flex-direction: column;
-    transition: width 0.3s ease;
-    z-index: 100;
-    overflow-x: hidden; /* CORREÇÃO 2: Garante que nada vaze da barra */
-  }
-  
-  .sidebar.collapsed { width: 70px; }
-  
-  .sidebar-header {
-    display: flex;
-    align-items: center;
-    padding: 20px;
-    gap: 12px;
-    border-bottom: 1px solid var(--bd);
-    white-space: nowrap; /* Impede quebra de linha ao animar */
-  }
-  
-  .sidebar-toggle-btn {
-    background: var(--card);
-    border: 1px solid var(--bd);
-    color: var(--tx);
-    width: 30px;
-    height: 30px;
-    border-radius: 6px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    font-weight: bold;
-    flex-shrink: 0;
-  }
-  
-  .sidebar-brand-icon {
-    width: 34px; height: 34px; background: var(--pri); border-radius: 10px;
-    display: flex; align-items: center; justify-content: center; color: #fff; 
-    font-weight: 800; font-size: 18px; flex-shrink: 0;
-    transition: opacity 0.2s, width 0.2s; /* Animação suave pro F sumir */
-  }
-  
-  .sidebar-brand-name {
-    font-size: 18px; font-weight: 800; color: var(--tx); white-space: nowrap;
-    transition: opacity 0.2s;
-  }
-  
-  /* CORREÇÃO 2: Esconde completamente o "F" e o Texto quando a barra encolhe */
-  .sidebar.collapsed .sidebar-brand-name,
-  .sidebar.collapsed .sidebar-brand-icon { 
-    opacity: 0; pointer-events: none; width: 0; overflow: hidden; margin: 0; padding: 0;
-  }
-  
-  .sidebar-nav {
-    flex: 1;
-    padding: 20px 12px;
-    overflow-y: auto;
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-  }
-  
-  .nav-section-title {
-    font-size: 11px; font-weight: 800; text-transform: uppercase; color: var(--mut);
-    margin: 10px 0 6px 8px; letter-spacing: 0.5px; white-space: nowrap;
-  }
-  .sidebar.collapsed .nav-section-title { opacity: 0; }
-  
-  .nav-item {
-    display: flex; align-items: center; gap: 12px;
-    padding: 10px 12px; border-radius: 10px;
-    background: transparent; color: var(--mut); border: none;
-    font-weight: 600; font-size: 14px; cursor: pointer; text-decoration: none;
-    transition: all 0.2s; white-space: nowrap; overflow: hidden; text-align: left;
-  }
-  .nav-item:hover { background: var(--bd); color: var(--tx); }
-  .nav-item.active { background: var(--pri-light); color: var(--pri); }
-  
-  .nav-item svg { width: 20px; height: 20px; flex-shrink: 0; stroke: currentColor; stroke-width: 2; fill: none; }
-  
-  /* --- ÁREA PRINCIPAL --- */
   .main-area {
     flex: 1;
     overflow-y: auto;
@@ -373,8 +289,6 @@
   .stat-card small { font-size: 13px; color: var(--mut); font-weight: 600; margin-left: 6px; }
 
   /* --- PESSOAS: sugestões e aceitação --- */
-  .nav-item .nav-badge { margin-left: auto; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: #dc2626; color: #fff; font-size: 11px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
-  .sidebar.collapsed .nav-badge { display: none; }
   .bloco-pessoas { margin-top: 24px; }
   .bloco-pessoas:first-child { margin-top: 0; }
   .bloco-pessoas h3 .qtd { display: inline-flex; align-items: center; justify-content: center; min-width: 22px; height: 22px; padding: 0 7px; margin-left: 8px; border-radius: 11px; background: #dc2626; color: #fff; font-size: 12px; font-weight: 800; vertical-align: middle; }
@@ -397,12 +311,7 @@
   .pessoas-vazio-txt { margin: 0; font-size: 14px; color: var(--mut); }
 
   /* Mobile */
-  .mobile-menu-btn { display: none; background: transparent; border: none; color: var(--tx); font-size: 24px; cursor: pointer; padding: 0; }
   @media(max-width: 768px) {
-    .sidebar { position: fixed; left: -260px; top: 0; bottom: 0; width: 260px; z-index: 999; box-shadow: 4px 0 15px rgba(0,0,0,0.1); }
-    .sidebar.open { left: 0; }
-    .mobile-menu-btn { display: block; }
-    .sidebar-toggle-btn { display: none; }
     .main-area { padding: 20px 16px; }
     .profile-hero-card { padding: 20px; flex-direction: column; text-align: center; }
     .stats-grid { width: 100%; justify-content: center; border-top: 1px solid var(--bd); padding-top: 16px; margin-top: 10px; }
@@ -410,68 +319,46 @@
     .stat-item:last-child { border-right: none; }
   }
 
-  /* Overlay Mobile */
-  .sidebar-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 998; }
-  .sidebar-overlay.open { display: block; }
+
+  /* Perfil estilo Instagram: perfil em destaque e engrenagem de configurações */
+  .main-area { padding-bottom: 96px; }
+  .fab-cfg { position: fixed; right: 20px; bottom: max(20px, env(safe-area-inset-bottom, 0px)); z-index: 90; width: 58px; height: 58px; border: 0; border-radius: 50%; background: var(--pri); color: #fff; display: inline-flex; align-items: center; justify-content: center; box-shadow: 0 10px 26px rgba(0,0,0,.28); cursor: pointer; }
+  @media (max-width: 760px) { .fab-cfg { right: 16px; bottom: max(16px, env(safe-area-inset-bottom, 0px)); width: 54px; height: 54px; } }
+  .fab-cfg:hover { background: var(--pri-hover); transform: scale(1.04); }
+  .fab-cfg svg { width: 26px; height: 26px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .cfg-bar { display: none; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .cfg-voltar { border: 1px solid var(--bd); background: var(--card); color: var(--tx); border-radius: 12px; padding: 8px 14px; font-weight: 800; cursor: pointer; }
+  .cfg-voltar:hover { background: var(--pri-light); }
+  .cfg-tab { border: 1px solid var(--bd); background: var(--card); color: var(--mut); border-radius: 999px; padding: 8px 16px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
+  .cfg-tab:hover { color: var(--tx); }
+  .cfg-tab.active { background: var(--pri); border-color: var(--pri); color: #fff; }
+  .cfg-tab .nav-badge { min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: #dc2626; color: #fff; font-size: 11px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; }
+  .profile-hero-card .profile-avatar-large { box-shadow: 0 0 0 3px var(--bg), 0 0 0 6px var(--pri); }
   </style>
 <link rel="stylesheet" href="pc.css">
 </head>
 <body>
 
-  <!-- BARRA LATERAL (SIDEBAR) ESTILO FLUXO -->
-  <aside class="sidebar" id="sidebar">
-    <div class="sidebar-header">
-      <button class="sidebar-toggle-btn" onclick="toggleSidebar()">
-        <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
-      </button>
-      <div class="sidebar-brand-icon">F</div>
-      <div class="sidebar-brand-name">Fluxo</div>
-    </div>
-    
-    <nav class="sidebar-nav">
-      <div class="nav-section-title">Navegação</div>
-      <a href="menu.html" class="nav-item">
-        <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
-        <span>Dashboard</span>
-      </a>
-
-      <div class="nav-section-title" style="margin-top: 16px;">Configurações</div>
-      <button class="nav-item active" id="tab-btn-perfil" onclick="mudarAba('perfil')">
-        <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
-        <span>Meu Perfil</span>
-      </button>
-      <button class="nav-item" id="tab-btn-pessoas" onclick="mudarAba('pessoas')">
-        <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
-        <span>Pessoas</span>
-        <span class="nav-badge" id="badge-pessoas" hidden>0</span>
-      </button>
-      <button class="nav-item" id="tab-btn-aparencia" onclick="mudarAba('aparencia')">
-        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
-        <span>Aparência</span>
-      </button>
-      <button class="nav-item" id="tab-btn-recuperacao" onclick="mudarAba('recuperacao')">
-        <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
-        <span>Segurança</span>
-      </button>
-      <button class="nav-item" id="tab-btn-armazenamento" onclick="mudarAba('armazenamento')">
-        <svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path></svg>
-        <span>Armazenamento</span>
-      </button>
-    </nav>
-  </aside>
-
-  <!-- Fundo escuro para mobile -->
-  <div class="sidebar-overlay" id="sidebar-overlay" onclick="toggleSidebarMobile()"></div>
+  <script src="sidebar.js"></script>
 
   <!-- ÁREA PRINCIPAL DIREITA -->
-  <main class="main-area">
+  <main class="main-area app-layout" id="main-area">
     <div class="content-wrapper">
       
       <!-- Cabeçalho (Mobile + Título) -->
       <div class="page-header">
-        <button class="mobile-menu-btn" onclick="toggleSidebarMobile()" aria-label="Abrir menu"><svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" fill="none" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
-        <h1 class="page-title">Configurações</h1>
+        <button type="button" class="menu-btn" onclick="toggleSidebar()" aria-label="Abrir menu"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+        <h1 class="page-title" id="page-title">Perfil</h1>
         <div style="width: 24px;"></div> <!-- Spacer -->
+      </div>
+
+      <div class="cfg-bar" id="cfg-bar">
+        <button type="button" class="cfg-voltar" onclick="mudarAba('perfil')">‹ Perfil</button>
+        <button type="button" class="cfg-tab" id="tab-btn-conta" onclick="mudarAba('conta')">Conta</button>
+        <button type="button" class="cfg-tab" id="tab-btn-pessoas" onclick="mudarAba('pessoas')">Pessoas <span class="nav-badge" id="badge-pessoas" hidden>0</span></button>
+        <button type="button" class="cfg-tab" id="tab-btn-aparencia" onclick="mudarAba('aparencia')">Aparência</button>
+        <button type="button" class="cfg-tab" id="tab-btn-recuperacao" onclick="mudarAba('recuperacao')">Segurança</button>
+        <button type="button" class="cfg-tab" id="tab-btn-armazenamento" onclick="mudarAba('armazenamento')">Armazenamento</button>
       </div>
 
       <!-- PAINEL 1: MEU PERFIL -->
@@ -486,6 +373,7 @@
             <div class="profile-handle" id="hero-handle">@demo</div>
             <div class="row-gap" style="margin-top: 0;">
               <button class="ghost" type="button" onclick="$('input-foto').click()" style="padding: 6px 12px;">Alterar Foto</button>
+              <button class="btn" type="button" onclick="mudarAba('conta')" style="padding: 6px 14px;">Editar perfil</button>
               <button class="ghost" type="button" onclick="mudarAba('pessoas')" style="padding: 6px 12px; color: var(--pri); border-color: var(--pri);">+ Adicionar pessoas</button>
               <button class="ghost" type="button" id="btn-rm-foto" onclick="removerFoto()" style="display:none; color: #ef4444; border-color: #ef4444; padding: 6px 12px;">Remover</button>
               <input type="file" id="input-foto" accept="image/*" style="display:none" onchange="escolherFoto(this)">
@@ -506,8 +394,12 @@
             </div>
           </div>
         </div>
+        <button type="button" class="fab-cfg" id="fab-cfg" onclick="mudarAba('conta')" title="Configurações" aria-label="Configurações"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 11-4 0v-.09a1.65 1.65 0 00-1-1.51 1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 110-4h.09a1.65 1.65 0 001.51-1 1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06a1.65 1.65 0 001.82.33h.01a1.65 1.65 0 001-1.51V3a2 2 0 114 0v.09a1.65 1.65 0 001 1.51h.01a1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82v.01a1.65 1.65 0 001.51 1H21a2 2 0 110 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg></button>
+      </div>
 
-        <div class="section-card" style="margin-top: 24px;">
+      <!-- PAINEL: CONTA (dados pessoais) -->
+      <div id="sec-conta" class="tab-panel" style="display:none;">
+        <div class="section-card" style="margin-top: 0;">
           <h3>Dados Pessoais</h3>
           <p class="subtitle">Atualize suas informações básicas.</p>
           
@@ -530,13 +422,13 @@
             </div>
           </div>
 
-          <div class="row-gap" style="justify-content: flex-end; margin-top: 24px;">
+          <div class="row-gap" style="justify-content: flex-end; margin-top: 0;">
             <button class="btn" id="btn-salvar-perfil" onclick="salvarPerfil(false)">Guardar Alterações</button>
           </div>
         </div>
       </div>
 
-      <!-- PAINEL 2: PESSOAS (sugestões + pedidos com aceitação) -->
+            <!-- PAINEL 2: PESSOAS (sugestões + pedidos com aceitação) -->
       <div id="sec-pessoas" class="tab-panel" style="display:none;">
 
         <div class="section-card bloco-pessoas" id="box-recebidos" hidden>
@@ -743,6 +635,7 @@
     </div>
   </main>
 
+
 <div id="toast" role="status" style="position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:10px 18px;border-radius:10px;font-size:13px;font-weight:600;display:none;z-index:1000;max-width:90vw;text-align:center"></div>
 
 <!-- Supabase SDK e Scripts Lógicos -->
@@ -763,31 +656,16 @@ function aviso(msg) {
   clearTimeout(tToast); tToast = setTimeout(() => { t.style.display = 'none'; }, 3500);
 }
 
-// Controle da Sidebar Desktop e Mobile
-function toggleSidebar() {
-  const sb = document.getElementById('sidebar');
-  sb.classList.toggle('collapsed');
-}
-function toggleSidebarMobile() {
-  document.getElementById('sidebar').classList.toggle('open');
-  document.getElementById('sidebar-overlay').classList.toggle('open');
-}
-
-// Troca de Abas
+// Troca de abas: "perfil" = tela do perfil; as outras = Configurações (engrenagem)
 function mudarAba(aba) {
   document.querySelectorAll('.tab-panel').forEach(p => p.style.display = 'none');
-  document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
-  
-  const target = $('sec-' + aba);
-  const btn = $('tab-btn-' + aba);
+  const cfg = aba !== 'perfil', target = $('sec-' + aba);
   if (target) target.style.display = 'block';
-  if (btn) btn.classList.add('active');
-
-  // Fecha sidebar mobile ao clicar em um item
-  if(window.innerWidth <= 768) {
-    document.getElementById('sidebar').classList.remove('open');
-    document.getElementById('sidebar-overlay').classList.remove('open');
-  }
+  $('cfg-bar').style.display = cfg ? 'flex' : 'none';
+  $('page-title').textContent = cfg ? 'Configurações' : 'Perfil';
+  document.querySelectorAll('.cfg-tab').forEach(b => b.classList.toggle('active', b.id === 'tab-btn-' + aba));
+  const ma = $('main-area'); if (ma) ma.scrollTop = 0;
+  try { history.replaceState(null, '', '#' + aba); } catch (er) {}
 
   clearInterval(tPessoas);
   if (aba === 'pessoas') { carregarPessoas(); tPessoas = setInterval(carregarPessoas, 30000); }
@@ -1163,7 +1041,7 @@ window.addEventListener('DOMContentLoaded', async () => {
   await carregarPerfil();
 
   const abaPedida = (location.hash || '').replace('#', '');
-  if (['perfil', 'pessoas', 'recuperacao', 'aparencia', 'armazenamento'].indexOf(abaPedida) !== -1) mudarAba(abaPedida);
+  if (['perfil', 'conta', 'pessoas', 'recuperacao', 'aparencia', 'armazenamento'].indexOf(abaPedida) !== -1) mudarAba(abaPedida);
 });
 </script>
 <script src="email-gate.js"></script>

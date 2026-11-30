@@ -91,56 +91,6 @@
 
   /* ===== MENU LATERAL: igual ao do menu.html ===== */
   /* MENU LATERAL (sidebar) */
-  .sidebar { position: fixed; top: 0; left: 0; height: 100vh; width: 240px; background: var(--dock-bg); border-right: 1px solid var(--bd); z-index: 95; display: flex; flex-direction: column; padding: 18px 0; padding-top: max(18px, env(safe-area-inset-top, 0px)); transition: width 0.2s ease; }
-  .sidebar.recolhida { width: 76px; }
-
-  .sb-topo { display: flex; align-items: center; gap: 10px; padding: 0 16px 18px; }
-  .sb-toggle { width: 32px; height: 32px; border-radius: 8px; border: 1px solid var(--bd); background: transparent; color: var(--mut); cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0; padding: 0; }
-  .sb-toggle svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.2s; }
-  .sidebar.recolhida .sb-toggle svg { transform: rotate(180deg); }
-  .sb-marca { display: flex; align-items: center; gap: 8px; font-weight: 800; overflow: hidden; }
-  .sb-marca-ic { width: 28px; height: 28px; border-radius: 8px; background: var(--pri); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; }
-  .sb-marca-tx { white-space: nowrap; }
-  .sidebar.recolhida .sb-marca-tx { display: none; }
-
-  .sb-nav { display: flex; flex-direction: column; gap: 2px; padding: 0 10px; margin-bottom: 18px; }
-  .sb-grupo-tit { font-size: 11px; font-weight: 800; text-transform: uppercase; color: var(--mut); padding: 4px 10px; letter-spacing: .04em; }
-  .sidebar.recolhida .sb-grupo-tit { display: none; }
-  .sb-item { display: flex; align-items: center; gap: 12px; padding: 10px; border: 0; border-radius: 10px; background: transparent; color: var(--mut); font: inherit; font-weight: 700; font-size: 14px; cursor: pointer; text-align: left; white-space: nowrap; overflow: hidden; width: 100%; }
-  .sb-item:hover { background: var(--bg); color: var(--tx); }
-  .sb-item.active { background: var(--pri-light); color: var(--pri); }
-  .sb-item svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
-  .sidebar.recolhida .sb-item-tx { display: none; }
-
-  .sb-pessoas { flex: 1; display: flex; flex-direction: column; min-height: 0; padding: 0 10px; border-top: 1px solid var(--bd); padding-top: 14px; }
-  .sb-grupo-cab { display: flex; align-items: center; justify-content: space-between; padding: 0 10px 6px; }
-  .sidebar.recolhida .sb-grupo-cab { justify-content: center; }
-  .sb-add { width: 24px; height: 24px; border-radius: 7px; background: var(--pri-light); color: var(--pri); display: flex; align-items: center; justify-content: center; flex-shrink: 0; text-decoration: none; }
-  .sb-add svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2.4; }
-  .sidebar.recolhida .sb-add { display: none; }
-  .sb-pessoas-lista { overflow-y: auto; display: flex; flex-direction: column; gap: 2px; }
-  .sb-pessoa { display: flex; align-items: center; gap: 12px; width: 100%; padding: 8px 10px; border: 0; background: transparent; border-radius: 10px; cursor: pointer; text-align: left; color: var(--tx); font: inherit; }
-  .sb-pessoa:hover { background: var(--bg); }
-  .pessoa-av { width: 32px; height: 32px; border-radius: 50%; background: var(--pri-light); color: var(--pri); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px; flex-shrink: 0; overflow: hidden; }
-  .pessoa-av img { width: 100%; height: 100%; object-fit: cover; }
-  .pessoa-nome { font-weight: 700; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .sidebar.recolhida .pessoa-nome { display: none; }
-  .pessoas-vazio { padding: 10px; text-align: center; color: var(--mut); font-size: 12px; }
-  .sidebar.recolhida .pessoas-vazio { display: none; }
-
-  .app-layout { margin-left: 240px; transition: margin-left 0.2s ease; }
-  .sidebar.recolhida ~ .app-layout { margin-left: 76px; }
-  .sb-badge { margin-left: auto; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: var(--pri); color: #fff; font-size: 11px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
-  .sb-badge[hidden] { display: none; }
-  .sidebar.recolhida .sb-badge { display: none; }
-  .menu-btn { display: none; position: relative; width: 42px; height: 42px; border: 1px solid var(--bd); border-radius: 12px; background: var(--card); color: var(--tx); cursor: pointer; align-items: center; justify-content: center; flex-shrink: 0; padding: 0; }
-  .menu-btn svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; }
-  .sb-overlay { display: none; position: fixed; inset: 0; background: rgba(15,23,42,.45); z-index: 110; }
-  .sb-overlay.on { display: block; }
-  .sb-rodape { flex-shrink: 0; display: flex; flex-direction: column; gap: 2px; padding: 10px 10px 0; padding-bottom: env(safe-area-inset-bottom, 0px); border-top: 1px solid var(--bd); }
-  .sb-sair { color: var(--alerta-tx); }
-  .sb-sair:hover { background: var(--alerta-bg); color: var(--alerta-tx); }
-  .sidebar { overflow: hidden; }
 
   /* ===== conteúdo da escala ===== */
   svg.i { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
@@ -246,64 +196,7 @@
 </head>
 <body>
   <!-- MENU LATERAL (o mesmo do menu.html) -->
-  <aside class="sidebar" id="sidebar">
-    <div class="sb-topo">
-      <button type="button" class="sb-toggle" onclick="toggleSidebar()" title="Expandir/Recolher menu">
-        <svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>
-      </button>
-      <div class="sb-marca"><span class="sb-marca-ic">F</span><span class="sb-marca-tx">Fluxo</span></div>
-    </div>
-
-    <nav class="sb-nav">
-      <span class="sb-grupo-tit">Menu</span>
-      <button type="button" class="sb-item" id="sb-dash" onclick="window.location.href='menu.html?aba=dash'" title="Dashboard">
-        <svg viewBox="0 0 24 24"><path d="M3 12l9-9 9 9M5 10v10a1 1 0 001 1h3a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1h3a1 1 0 001-1V10"/></svg>
-        <span class="sb-item-tx">Dashboard</span>
-      </button>
-      <button type="button" class="sb-item" id="sb-faa" onclick="window.location.href='menu.html?aba=faa'" title="FAAs (Datas)">
-        <svg viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
-        <span class="sb-item-tx">FAAs</span>
-      </button>
-      <button type="button" class="sb-item" id="sb-sameprov" onclick="window.location.href='menu.html?aba=sameprov'" title="SAME / Provisória / Óbito">
-        <svg viewBox="0 0 24 24"><path d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"/></svg>
-        <span class="sb-item-tx">SAME / Provisória / Óbito</span>
-      </button>
-      <button type="button" class="sb-item active" id="sb-escala" onclick="window.location.href='escala.html'" title="Escala">
-        <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 14h3M8 18h3M14 14h3"/></svg>
-        <span class="sb-item-tx">Escala</span>
-        <span class="sb-badge" id="sb-escala-badge" hidden>0</span>
-      </button>
-      <button type="button" class="sb-item" id="sb-cal" onclick="window.location.href='calendario.html'" title="Calendário">
-        <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M7 14h6M11 18h6"/></svg>
-        <span class="sb-item-tx">Calendário</span>
-      </button>
-    </nav>
-
-    <div class="sb-pessoas">
-      <div class="sb-grupo-cab">
-        <span class="sb-grupo-tit">Pessoas</span>
-        <a href="perfil.html#pessoas" class="sb-add" title="Adicionar pessoas">
-          <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
-        </a>
-      </div>
-      <div class="sb-pessoas-lista" id="sb-pessoas-lista">
-        <p class="pessoas-vazio">A carregar...</p>
-      </div>
-    </div>
-
-    <div class="sb-rodape">
-      <button type="button" class="sb-item" id="sb-perfil" onclick="window.location.href='perfil.html'" title="Perfil">
-        <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-        <span class="sb-item-tx">Perfil</span>
-        <span class="sb-badge" id="sb-perfil-badge" hidden>0</span>
-      </button>
-      <button type="button" class="sb-item sb-sair" id="sb-sair" onclick="sair()" title="Sair da conta">
-        <svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>
-        <span class="sb-item-tx">Sair</span>
-      </button>
-    </div>
-  </aside>
-  <div class="sb-overlay" id="sb-overlay" onclick="fecharDrawer()"></div>
+<script src="sidebar.js"></script>
 
   <div class="app-layout">
     <header>
@@ -354,7 +247,7 @@ window.addEventListener('DOMContentLoaded', async () => {
   const [perf, cont] = await Promise.all([db.from('perfis').select('usuario,nome').eq('user_id', uid).maybeSingle(), db.rpc('listar_contatos')]);
   ME = (perf.data && perf.data.usuario) || '';
   CONTATOS = [{ usuario: ME, nome: (perf.data && perf.data.nome) || ME }].concat(cont.data || []);
-  renderData(); renderMini(); carregarPessoas(); await carregarSetores();
+  renderData(); renderMini(); await carregarSetores();
 });
 
 function renderData() { const h = new Date(), cap = t => t.charAt(0).toUpperCase() + t.slice(1); $('d-sem').textContent = cap(DIAS_L[h.getDay()]); $('d-num').textContent = h.getDate(); $('d-mes').textContent = cap(MESES[h.getMonth()]) + ' de ' + h.getFullYear(); renderHint(); }
@@ -457,7 +350,7 @@ function cicloValor(k, iso) {
   const nums = (CICLO.linhas || []).map(l => l.numero), v = CICLO.vigente_numero || Math.min.apply(null, nums);
   let s0 = segDe(new Date()); if (CICLO.vigente_segunda) { const [a, b, c] = String(CICLO.vigente_segunda).split('-').map(Number); s0 = new Date(a, b - 1, c); }
   const off = Math.round((seg - s0) / (7 * 864e5)), i0 = Math.max(0, ls.findIndex(l => l.numero >= v)), pos = (((i0 + off) % ls.length) + ls.length) % ls.length;
-  return String((ls[pos].dias || [])[dia] || '');
+  const raw = String((ls[pos].dias || [])[dia] || ''); return tarefasDoDia(raw).join('; ') || (raw.trim() ? 'Escalado' : '');
 }
 function trocarModo() { MODO = MODO === 'ciclo' ? 'semana' : 'ciclo'; renderAbas(); carregarSemana(); }
 const TCOR = ['var(--pri)', '#6366f1', '#f59e0b', '#ec4899', '#22c55e', '#06b6d4', '#a855f7'];
@@ -465,21 +358,18 @@ const DIAS_L2 = ['Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado', 'D
 let CEL = null;
 function turnosSalvos() { try { const v = localStorage.getItem('fluxo_turnos_' + SETOR); if (v === null) return null; const a = JSON.parse(v); return Array.isArray(a) ? a.filter(x => typeof x === 'string').slice(0, 12) : null; } catch (er) { return null; } }
 function salvarTurnos(a) { try { localStorage.setItem('fluxo_turnos_' + SETOR, JSON.stringify(a)); } catch (er) {} }
-const SEP = ' · ', SEP2 = ' | ';
+const SEP = ' · ', SEP2 = ' | ', PH = 'Escalado';   // PH = pessoa escalada no dia, ainda sem lista de funções
 const partes = s => { s = String(s || '').trim(); const k = s.indexOf(SEP); return k < 0 ? { t: s, f: '' } : { t: s.slice(0, k).trim(), f: s.slice(k + SEP.length).trim() }; };
-const juntar = (t, f) => f ? t + SEP + f : t;
-// um dia pode ter VÁRIOS turnos (ex.: Manhã e Tarde), separados por " | "
-const entradas = s => String(s || '').split(SEP2).map(x => x.trim()).filter(Boolean).map(partes).filter(x => x.t);
-const codificar = arr => arr.map(x => juntar(x.t, x.f)).join(SEP2);
+const entradas = s => String(s || '').split(SEP2).map(x => x.trim()).filter(Boolean).map(partes).filter(x => x.t);   // só para ler dados antigos com turno
 const limpaTxt = (s, n) => String(s || '').replace(/[|·]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n);
-function turnosDoSetor() {   // linhas da grade: os turnos salvos + qualquer turno já usado em alguma semana do setor
-  const out = (turnosSalvos() || ['Manhã', 'Tarde']).slice();
-  (CICLO.linhas || []).forEach(l => (l.dias || []).forEach(d => entradas(d).forEach(x => { if (!out.some(y => lc(y) === lc(x.t))) out.push(x.t); })));
+const tarefasDe = f => String(f || '').split(';').map(x => x.replace(/[,\s]+$/, '').trim()).filter(Boolean);
+const diaTem = s => String(s || '').trim() !== '';
+function tarefasDoDia(s) {   // lista de funções do dia (dados antigos com turno viram só a lista de funções)
+  const out = [], add = t => { if (t && lc(t) !== lc(PH) && !out.some(x => lc(x) === lc(t))) out.push(t); };
+  entradas(s).forEach(en => { const fs = tarefasDe(en.f); (fs.length ? fs : tarefasDe(en.t)).forEach(add); });
   return out;
 }
-const usaTurno = t => (CICLO.linhas || []).some(l => (l.dias || []).some(d => entradas(d).some(x => lc(x.t) === lc(t))));
-const tarefasDe = f => String(f || '').split(';').map(x => x.replace(/[,\s]+$/, '').trim()).filter(Boolean);
-function funcoesDoSetor() { const s = new Set(); (CICLO.linhas || []).forEach(l => (l.dias || []).forEach(d => entradas(d).forEach(x => tarefasDe(x.f).forEach(t => s.add(t))))); return [...s]; }
+function funcoesDoSetor() { const s = new Set(); (CICLO.linhas || []).forEach(l => (l.dias || []).forEach(d => tarefasDoDia(d).forEach(t => s.add(t)))); return [...s]; }
 function nSemanas() { const ns = (CICLO.linhas || []).map(l => l.numero); return Math.min(4, Math.max(1, CICLO.semanas || Math.max.apply(null, [2].concat(ns)))); }
 async function setSemanas(n) {
   const r = await db.rpc('setor_ciclo_semanas', { p_setor: SETOR, p_n: n });
@@ -494,53 +384,37 @@ function renderCiclo() {
   if (CSEM > NS) CSEM = 1;
   let h = '<div class="cic-esc"><span class="cic-lbl">Este setor tem</span><div class="cic-abas" style="margin:0">' + [1, 2, 3, 4].map(n => '<button type="button" class="aba' + (n === NS ? ' on' : '') + '" onclick="setSemanas(' + n + ')">' + n + (n === 1 ? ' semana' : ' semanas') + '</button>').join('') + '</div></div>';
   h += '<div class="cic-esc"><span class="cic-lbl">Escolha a semana</span><div class="cic-abas" style="margin:0">' + Array.from({ length: NS }, (_, k) => k + 1).map(n => '<button type="button" class="aba' + (n === CSEM ? ' on' : '') + '" onclick="irCiclo(' + n + ')">Semana ' + n + (vig === n && tem(n) ? ' ★' : '') + (tem(n) ? '' : ' ·') + '</button>').join('') + '</div></div>';
-  h += '<div class="cic-info">Clique numa célula, marque quem faz aquele turno e monte a lista de funções de cada um (ex.: pegar FAAs, guardar pastas). Para a mesma função valer de manhã e de tarde, marque os dois turnos na janela. ' + (NS > 1 ? 'Cada pessoa gira só nas semanas em que aparece. ' : '') + (vig && NS > 1 ? 'Em vigor nesta semana do calendário: <b>Semana ' + vig + '</b> ★.' : '') + '</div>';
-  const turnos = turnosDoSetor(), ls = linhas.filter(l => l.numero === CSEM);
-  h += '<div class="planilha"><table class="grade"><thead><tr><th class="t-lbl">Turno</th>' + DIAS_L2.map(d => '<th>' + d + '</th>').join('') + '</tr></thead><tbody>';
-  turnos.forEach((t, ti) => {
-    const cor = TCOR[ti % TCOR.length];
-    h += '<tr><td class="t-lbl" style="--c:' + cor + '">' + esc(t) + '<button type="button" class="rm" data-rt="' + ti + '" title="Apagar este turno">✕</button></td>';
-    for (let i = 0; i < 7; i++) {
-      const q = ls.map(l => ({ l, x: entradas((l.dias || [])[i]).find(y => lc(y.t) === lc(t)) })).filter(o => o.x);
-      h += '<td class="t-cel" style="--c:' + cor + '" data-t="' + ti + '" data-i="' + i + '">' + (q.length ? q.map(o => '<div class="t-nome" title="' + esc(o.l.nome + (o.x.f ? ': ' + tarefasDe(o.x.f).join(', ') : '')) + '"><b>' + esc(o.l.nome) + '</b>' + (o.x.f ? '<span class="t-fun">' + tarefasDe(o.x.f).map(t => '• ' + esc(t)).join('<br>') + '</span>' : '') + '</div>').join('') : '<div class="t-mais">+</div>') + '</td>';
-    }
-    h += '</tr>';
-  });
-  h += '</tbody></table></div>';
-  h += '<div class="linha" style="margin-top:10px"><button type="button" class="ghost" onclick="novoTurno()">+ Novo turno</button>' + (tem(CSEM) && NS > 1 ? '<button type="button" class="ghost" onclick="cicVigente()">★ Esta semana do calendário é a Semana ' + CSEM + '</button>' : '') + (tem(CSEM) && NS > 1 ? '<button type="button" class="ghost" onclick="abrirCopiarSemana()">⧉ Copiar Semana ' + CSEM + ' para…</button>' : '') + (tem(CSEM) ? '<button type="button" class="ghost perigo" onclick="cicLimpar()">Limpar Semana ' + CSEM + '</button>' : '') + '</div>';
+  h += '<div class="cic-info">Clique num dia, marque quem trabalha e monte a lista de funções de cada um (ex.: pegar FAAs, guardar pastas). Para repetir em outros dias, escolha os dias na janela e clique em Replicar. ' + (NS > 1 ? 'Cada pessoa gira só nas semanas em que aparece. ' : '') + (vig && NS > 1 ? 'Em vigor nesta semana do calendário: <b>Semana ' + vig + '</b> ★.' : '') + '</div>';
+  const ls = linhas.filter(l => l.numero === CSEM).slice().sort((u, v) => String(u.nome).localeCompare(String(v.nome)));
+  h += '<div class="planilha"><table class="grade"><thead><tr>' + DIAS_L2.map(d => '<th>' + d + '</th>').join('') + '</tr></thead><tbody><tr>';
+  for (let i = 0; i < 7; i++) {
+    const q = ls.filter(l => diaTem((l.dias || [])[i]));
+    h += '<td class="t-cel" style="--c:var(--pri);height:200px;min-width:150px" data-i="' + i + '">' + (q.length ? q.map(l => { const tr = tarefasDoDia(l.dias[i]); return '<div class="t-nome" title="' + esc(l.nome + (tr.length ? ': ' + tr.join(', ') : '')) + '"><b>' + esc(l.nome) + '</b>' + (tr.length ? '<span class="t-fun">' + tr.map(t => '• ' + esc(t)).join('<br>') + '</span>' : '') + '</div>'; }).join('') : '<div class="t-mais">+</div>') + '</td>';
+  }
+  h += '</tr></tbody></table></div>';
+  h += '<div class="linha" style="margin-top:10px">' + (tem(CSEM) && NS > 1 ? '<button type="button" class="ghost" onclick="cicVigente()">★ Esta semana do calendário é a Semana ' + CSEM + '</button><button type="button" class="ghost" onclick="abrirCopiarSemana()">⧉ Copiar Semana ' + CSEM + ' para…</button>' : '') + (tem(CSEM) ? '<button type="button" class="ghost perigo" onclick="cicLimpar()">Limpar Semana ' + CSEM + '</button>' : '') + '</div>';
   const ks = []; linhas.forEach(l => { if (!ks.find(x => x.chave === l.chave)) ks.push(l); });
   if (ks.length && NS > 1) h += '<div class="cic-pess">' + ks.map(l => { const c = cicloLinhasDe(l.chave).map(x => x.numero); return '<span>' + esc(l.nome) + ' · ' + (c.length > 1 ? 'Ciclo <b>' + c.join(' → ') + '</b>' : 'Semana <b>' + c[0] + '</b> fixa') + '</span>'; }).join('') + '</div>';
   $('planilha').innerHTML = h;
 }
 function irCiclo(n) { CSEM = n; renderCiclo(); }
-function novoTurno() {
-  const nome = limpaTxt(prompt('Nome do turno (ex.: Manhã, Tarde, Noite, Plantão, Folga):'), 40); if (!nome) return;
-  const base = turnosDoSetor(); if (base.some(x => lc(x) === lc(nome))) return aviso('Esse turno já existe.');
-  base.push(nome); salvarTurnos(base); renderCiclo();
-}
-function tirarTurno(ti) {
-  const t = turnosDoSetor()[ti]; if (t === undefined) return;
-  if (usaTurno(t)) return aviso('Tire as pessoas do turno "' + t + '" (em todas as semanas) antes de apagar.');
-  salvarTurnos(turnosDoSetor().filter((x, k) => k !== ti)); renderCiclo();
-}
 $('planilha').addEventListener('click', e => {
-  const rt = e.target.closest('[data-rt]'); if (rt) { e.stopPropagation(); return tirarTurno(Number(rt.dataset.rt)); }
   const c = e.target.closest('.t-cel'); if (!c) return;
-  const i = Number(c.dataset.i), t = turnosDoSetor()[Number(c.dataset.t)]; CEL = { t, i, dias: new Set([i]), turnos: new Set([t]) }; renderCelModal();
+  const i = Number(c.dataset.i); CEL = { i, dias: new Set([i]) }; renderCelModal();
 });
 function fecharCel() { CEL = null; const m = $('cel-modal'); if (m) m.remove(); }
-function minhaEntrada(k) { const l = (CICLO.linhas || []).find(x => x.numero === CSEM && x.chave === k); return entradas(l ? (l.dias || [])[CEL.i] : '').find(x => lc(x.t) === lc(CEL.t)); }
-function getTarefas(k) { if (!CEL.tarefas) CEL.tarefas = {}; if (!CEL.tarefas[k]) { const m = minhaEntrada(k); CEL.tarefas[k] = tarefasDe(m ? m.f : ''); } return CEL.tarefas[k]; }
+function minhaEntrada(k) { const l = (CICLO.linhas || []).find(x => x.numero === CSEM && x.chave === k); return l ? String((l.dias || [])[CEL.i] || '') : ''; }
+function getTarefas(k) { if (!CEL.tarefas) CEL.tarefas = {}; if (!CEL.tarefas[k]) CEL.tarefas[k] = tarefasDoDia(minhaEntrada(k)); return CEL.tarefas[k]; }
 function renderCelModal() {
   if (!CEL) return;
   let m = $('cel-modal'); if (!m) { m = document.createElement('div'); m.id = 'cel-modal'; m.className = 'cel-modal'; m.addEventListener('click', ev => { if (ev.target === m) fecharCel(); }); document.body.appendChild(m); }
-  const pes = DADOS.pessoas || [], tds = turnosDoSetor();
-  m.innerHTML = '<div class="cel-card"><h3 style="margin:0 0 2px">' + esc(CEL.t) + ' · ' + DIAS_L2[CEL.i] + '</h3><div class="mut">Semana ' + CSEM + '. Marque quem faz e monte a lista do que cada um faz.</div>' +
-    '<div class="cic-lbl" style="margin-top:12px">Turnos onde repetir</div><div class="cel-dias">' + tds.map((t, k) => '<button type="button" class="aba' + (CEL.turnos.has(t) ? ' on' : '') + '" style="padding:5px 12px" data-turno="' + k + '">' + esc(t) + '</button>').join('') + '</div>' +
-    '<div class="cic-lbl">Dias onde repetir</div><div class="cel-dias">' + DIAS.map((d, k) => '<button type="button" class="aba' + (CEL.dias.has(k) ? ' on' : '') + '" style="padding:5px 12px" data-dia="' + k + '">' + d + '</button>').join('') + '</div>' +
-    '<div class="linha" style="margin:-4px 0 12px"><button type="button" class="ghost" data-replicar="1">⧉ Replicar esta célula nos turnos e dias escolhidos</button></div><datalist id="funcoes">' + funcoesDoSetor().map(f => '<option value="' + esc(f) + '"></option>').join('') + '</datalist>' +
-    (pes.length ? pes.map(p => { const k = pKey(p), l = (CICLO.linhas || []).find(x => x.numero === CSEM && x.chave === k), ent = entradas(l ? (l.dias || [])[CEL.i] : ''), mine = ent.find(x => lc(x.t) === lc(CEL.t)), outros = ent.filter(x => lc(x.t) !== lc(CEL.t)).map(x => x.t).join(', '), tar = getTarefas(k);
-      return '<div class="cel-pes"><label class="cel-row"><input type="checkbox" data-k="' + esc(k) + '"' + (mine ? ' checked' : '') + '><span>' + esc(p.nome) + (p.convidado ? ' <small style="margin:0">(convidado)</small>' : '') + '</span>' + (outros ? '<small>também: ' + esc(outros) + '</small>' : '') + '</label>' +
+  const pes = DADOS.pessoas || [];
+  m.innerHTML = '<div class="cel-card"><h3 style="margin:0 0 2px">' + DIAS_L2[CEL.i] + '</h3><div class="mut">Semana ' + CSEM + '. Marque quem trabalha e monte a lista do que cada um faz.</div>' +
+    '<div class="cic-lbl" style="margin-top:12px">Dias onde repetir</div><div class="cel-dias">' + DIAS.map((d, k) => '<button type="button" class="aba' + (CEL.dias.has(k) ? ' on' : '') + '" style="padding:5px 12px" data-dia="' + k + '">' + d + '</button>').join('') + '</div>' +
+    '<div class="linha" style="margin:-4px 0 12px"><button type="button" class="ghost" data-replicar="1">⧉ Replicar nos dias escolhidos</button></div>' +
+    '<datalist id="funcoes">' + funcoesDoSetor().map(f => '<option value="' + esc(f) + '"></option>').join('') + '</datalist>' +
+    (pes.length ? pes.map(p => { const k = pKey(p), on = diaTem(minhaEntrada(k)), tar = getTarefas(k);
+      return '<div class="cel-pes"><label class="cel-row"><input type="checkbox" data-k="' + esc(k) + '"' + (on ? ' checked' : '') + '><span>' + esc(p.nome) + (p.convidado ? ' <small style="margin:0">(convidado)</small>' : '') + '</span></label>' +
         (tar.length ? '<ul class="cel-lista">' + tar.map((t, j) => '<li><span>• ' + esc(t) + '</span><button type="button" data-rmk="' + esc(k) + '" data-rmi="' + j + '" title="Tirar da lista">✕</button></li>').join('') + '</ul>' : '') +
         '<div class="cel-add"><input class="cel-fun" list="funcoes" maxlength="40" data-add="' + esc(k) + '" placeholder="Adicionar função (Enter para incluir)"><button type="button" class="ghost" data-addbtn="' + esc(k) + '" title="Incluir na lista">+</button></div></div>'; }).join('') : '<div class="vazio">Este setor ainda não tem pessoas. Adicione na tela "Ver semana do calendário".</div>') +
     '<div class="linha" style="margin-top:12px;justify-content:flex-end"><button type="button" class="btn" onclick="concluirCel()">Pronto</button></div></div>';
@@ -550,14 +424,13 @@ function renderCelModal() {
   m.querySelectorAll('[data-replicar]').forEach(b => b.addEventListener('click', replicarCel));
   m.querySelectorAll('[data-rmk]').forEach(b => b.addEventListener('click', () => delTarefa(b.dataset.rmk, Number(b.dataset.rmi))));
   m.querySelectorAll('[data-dia]').forEach(b => b.addEventListener('click', () => { const d = Number(b.dataset.dia); if (CEL.dias.has(d)) { if (CEL.dias.size > 1) CEL.dias.delete(d); } else CEL.dias.add(d); renderCelModal(); }));
-  m.querySelectorAll('[data-turno]').forEach(b => b.addEventListener('click', () => { const t = tds[Number(b.dataset.turno)]; if (t === CEL.t) return; if (CEL.turnos.has(t)) CEL.turnos.delete(t); else CEL.turnos.add(t); renderCelModal(); }));
   if (CEL.foco) { const fi = [...m.querySelectorAll('input[data-add]')].find(x => x.dataset.add === CEL.foco); if (fi) fi.focus(); CEL.foco = null; }
 }
 async function addTarefa(k, valor) {
   const t = limpaTxt(valor, 40).replace(/;/g, ','); if (!t || !CEL) return;
-  const arr = getTarefas(k); if (arr.length >= 8) return aviso('No máximo 8 funções por pessoa neste turno.');
+  const arr = getTarefas(k); if (arr.length >= 10) return aviso('No máximo 10 funções por pessoa.');
   if (!arr.some(x => lc(x) === lc(t))) arr.push(t);
-  CEL.foco = k; await aplicarCel(k, true);     // incluir uma função já marca a pessoa neste turno
+  CEL.foco = k; await aplicarCel(k, true);     // incluir uma função já marca a pessoa neste dia
 }
 async function delTarefa(k, j) {
   const arr = getTarefas(k); arr.splice(j, 1); CEL.foco = null;
@@ -571,14 +444,10 @@ async function concluirCel() {   // inclui o que ficou digitado e não foi confi
 }
 async function aplicarCel(k, on) {
   const p = (DADOS.pessoas || []).find(x => pKey(x) === k); if (!p || !CEL) return;
-  const f = limpaTxt(getTarefas(k).join('; '), 200);
-  const l = CICLO.linhas.find(x => x.numero === CSEM && x.chave === k), dias = l ? l.dias.slice() : ['', '', '', '', '', '', ''], ord = turnosDoSetor().map(lc);
-  CEL.dias.forEach(d => {
-    let arr = entradas(dias[d]);
-    CEL.turnos.forEach(t => { arr = arr.filter(x => lc(x.t) !== lc(t)); if (on) arr.push({ t, f }); });
-    arr.sort((a, b) => ord.indexOf(lc(a.t)) - ord.indexOf(lc(b.t))); dias[d] = codificar(arr);
-  });
-  if (dias.some(x => x.length > 600)) { aviso('Texto grande demais neste dia. Use menos funções ou nomes mais curtos.'); return renderCelModal(); }
+  const tar = getTarefas(k), txt = tar.length ? limpaTxt(tar.join('; '), 500) : PH;
+  const l = CICLO.linhas.find(x => x.numero === CSEM && x.chave === k), dias = l ? l.dias.slice() : ['', '', '', '', '', '', ''];
+  CEL.dias.forEach(d => { dias[d] = on ? txt : ''; });
+  if (dias.some(x => x.length > 600)) { aviso('Texto grande demais. Use menos funções ou funções mais curtas.'); return renderCelModal(); }
   const vazio = dias.every(x => !String(x).trim());
   const r = vazio ? await db.rpc('setor_ciclo_linha_rem', { p_setor: SETOR, p_numero: CSEM, p_chave: k })
                   : await db.rpc('setor_ciclo_linha', { p_setor: SETOR, p_numero: CSEM, p_chave: k, p_nome: p.nome, p_dias: dias });
@@ -587,24 +456,23 @@ async function aplicarCel(k, on) {
   if (!vazio) CICLO.linhas.push({ numero: CSEM, chave: k, nome: p.nome, dias });
   renderCiclo(); renderCelModal();
 }
-
-// Replica as listas de quem já está nesta célula nos turnos e dias escolhidos nos botões acima
+// Replica a lista de quem já trabalha neste dia nos outros dias escolhidos
 async function replicarCel() {
   if (!CEL) return;
-  if (CEL.dias.size === 1 && CEL.turnos.size === 1) return aviso('Escolha outros turnos ou dias para repetir.');
-  const marcados = (DADOS.pessoas || []).filter(p => minhaEntrada(pKey(p)));
-  if (!marcados.length) return aviso('Marque alguém nesta célula primeiro.');
+  if (CEL.dias.size === 1) return aviso('Escolha outros dias para repetir.');
+  const marcados = (DADOS.pessoas || []).filter(p => diaTem(minhaEntrada(pKey(p))));
+  if (!marcados.length) return aviso('Marque alguém neste dia primeiro.');
   for (const p of marcados) await aplicarCel(pKey(p), true);
-  aviso('Replicado em ' + CEL.turnos.size + (CEL.turnos.size === 1 ? ' turno' : ' turnos') + ' × ' + CEL.dias.size + (CEL.dias.size === 1 ? ' dia.' : ' dias.'));
+  aviso('Replicado em ' + CEL.dias.size + ' dias.');
 }
-// Copia a semana inteira (turnos, pessoas e funções) para outra semana do ciclo
+// Copia a semana inteira (pessoas e funções) para outra semana do ciclo
 function abrirCopiarSemana() {
   const NS = nSemanas(), alvos = Array.from({ length: NS }, (_, k) => k + 1).filter(n => n !== CSEM);
   if (!alvos.length) return aviso('Este setor só tem 1 semana. Aumente o número de semanas para copiar.');
   let m = $('copia-modal'); if (m) m.remove();
   m = document.createElement('div'); m.id = 'copia-modal'; m.className = 'cel-modal';
   m.addEventListener('click', ev => { if (ev.target === m) m.remove(); });
-  m.innerHTML = '<div class="cel-card"><h3 style="margin:0 0 4px">Copiar Semana ' + CSEM + ' para…</h3><div class="mut" style="margin-bottom:12px">Copia pessoas, turnos e funções. Se a semana de destino já tiver dados, eles são substituídos.</div>' +
+  m.innerHTML = '<div class="cel-card"><h3 style="margin:0 0 4px">Copiar Semana ' + CSEM + ' para…</h3><div class="mut" style="margin-bottom:12px">Copia pessoas e funções. Se a semana de destino já tiver dados, eles são substituídos.</div>' +
     alvos.map(n => '<button type="button" class="ghost" style="width:100%;justify-content:space-between;margin-bottom:8px" data-alvo="' + n + '"><span>Semana ' + n + '</span><span class="mut">' + ((CICLO.linhas || []).some(l => l.numero === n) ? 'já tem dados' : 'vazia') + '</span></button>').join('') +
     '<div class="linha" style="justify-content:flex-end"><button type="button" class="ghost" onclick="$(\'copia-modal\').remove()">Cancelar</button></div></div>';
   document.body.appendChild(m);
@@ -644,70 +512,6 @@ async function tirarConvidado(id) {
 /* ===== MENU LATERAL (igual ao do menu.html) ===== */
 const fotoOk = f => (typeof f === 'string' && /^data:image\//.test(f)) ? f : '';
 let tPessoasMenu = null;
-async function carregarTrocasBadge() {
-  const el = $('sb-escala-badge'); if (!el) return;
-  const { data, error } = await db.rpc('escala_trocas_qtd');
-  const n = error ? 0 : (Number(data) || 0);
-  el.hidden = !n; el.textContent = n > 99 ? '99+' : n;
-  el.title = n ? n + (n === 1 ? ' pedido de troca para responder' : ' pedidos de troca para responder') : '';
-}
-async function carregarPedidosBadge() {
-  const el = $('sb-perfil-badge'); if (!el) return;
-  const { data, error } = await db.rpc('contato_pedidos_qtd');
-  const n = error ? 0 : (Number(data) || 0);
-  el.hidden = !n; el.textContent = n > 99 ? '99+' : n;
-  el.title = n ? n + (n === 1 ? ' pedido para aceitar' : ' pedidos para aceitar') : '';
-}
-async function carregarPessoas(silencioso) {
-  const lista = $('sb-pessoas-lista'); if (!lista) return;
-  if (!silencioso) lista.innerHTML = '<p class="pessoas-vazio">A carregar...</p>';
-  const [p, r] = await Promise.all([db.rpc('listar_contatos'), db.rpc('chat_resumo')]);
-  if (p.error) { if (!silencioso) lista.innerHTML = '<p class="pessoas-vazio">Não foi possível carregar.</p>'; return; }
-  const nao = {}; let total = 0;
-  (r.data || []).forEach(x => { const n = x.nao_lidas || 0; nao[String(x.usuario).toLowerCase()] = n; total += n; });
-  const mb = $('menu-btn-badge'); if (mb) { mb.hidden = !total; mb.textContent = total > 99 ? '99+' : total; }
-  const vistos = new Set(), data = (p.data || []).filter(x => { const k = String(x.usuario).toLowerCase(); if (vistos.has(k)) return false; vistos.add(k); return true; }).sort((a, b) => String(a.nome || a.usuario).localeCompare(String(b.nome || b.usuario)));
-  if (!data.length) lista.innerHTML = '<p class="pessoas-vazio">Ninguém adicionado ainda.</p>';
-  else lista.innerHTML = data.map(x => {
-    const nome = x.nome || x.usuario || 'Sem nome', f = fotoOk(x.foto), n = nao[String(x.usuario).toLowerCase()] || 0;
-    const av = f ? '<img src="' + esc(f) + '" alt="">' : esc(nome.trim().charAt(0).toUpperCase());
-    return '<button type="button" class="sb-pessoa" data-u="' + esc(x.usuario) + '" title="Conversar com ' + esc(nome) + '"><span class="pessoa-av">' + av + '</span><span class="pessoa-nome">' + esc(nome) + '</span>' + (n ? '<span class="sb-badge">' + (n > 99 ? '99+' : n) + '</span>' : '') + '</button>';
-  }).join('');
-  carregarPedidosBadge(); carregarTrocasBadge();
-  if (!tPessoasMenu) tPessoasMenu = setInterval(() => carregarPessoas(true), 15000);
-}
-// o chat flutuante fica no menu: abre lá com a pessoa escolhida
-$('sb-pessoas-lista').addEventListener('click', e => {
-  const b = e.target.closest('.sb-pessoa'); if (!b) return;
-  window.location.href = 'menu.html?chat=' + encodeURIComponent(b.dataset.u);
-});
-function sidebarPreferida() {
-  try { const v = localStorage.getItem('fluxo_sidebar'); if (v === 'aberta' || v === 'fechada') return v; } catch (e) {}
-  return window.innerWidth < 1280 ? 'fechada' : 'aberta';
-}
-const ehMobile = () => window.innerWidth <= 760;
-function aplicarSidebar() {
-  const sb = $('sidebar'); if (!sb) return;
-  sb.classList.toggle('recolhida', !ehMobile() && sidebarPreferida() === 'fechada');
-  if (!ehMobile()) fecharDrawer();
-}
-function fecharDrawer() {
-  const sb = $('sidebar'), ov = $('sb-overlay');
-  if (sb) sb.classList.remove('aberta-mobile'); if (ov) ov.classList.remove('on');
-}
-function toggleSidebar() {
-  if (ehMobile()) {
-    const sb = $('sidebar'), abrir = !sb.classList.contains('aberta-mobile');
-    sb.classList.toggle('aberta-mobile', abrir); $('sb-overlay').classList.toggle('on', abrir);
-    return;
-  }
-  const nova = sidebarPreferida() === 'aberta' ? 'fechada' : 'aberta';
-  try { localStorage.setItem('fluxo_sidebar', nova); } catch (e) {}
-  aplicarSidebar();
-}
-document.addEventListener('DOMContentLoaded', aplicarSidebar);
-window.addEventListener('resize', aplicarSidebar);
-async function sair() { await db.auth.signOut(); window.location.href = 'index.html'; }
 </script>
 </body>
 </html>
