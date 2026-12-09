@@ -848,6 +848,12 @@
     #obito-sinal .mini-btn.on { background: var(--pri); color: #fff; border-color: var(--pri); }
   /* sem o botão da conta (letra) no topo: ficam busca, resumo e notificações */
   .topo-avatar, .menu-conta { display: none !important; }
+  .sel-quad { display: inline-flex; vertical-align: middle; margin-right: 10px; }
+  .sel-quad input { width: 22px; height: 22px; margin: 0; accent-color: var(--pri); cursor: pointer; }
+  .rel-item.sel-on { outline: 2px solid var(--pri); outline-offset: -2px; }
+  .sel-bar { width: max-content; position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); z-index: 120; display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; max-width: calc(100vw - 24px); padding: 10px 14px; border-radius: 20px; background: var(--card); color: var(--tx); border: 1px solid var(--bd); box-shadow: 0 12px 36px rgba(0,0,0,.28); }
+  .sel-bar[hidden] { display: none; }
+  .sel-bar b { font-size: 14px; }
 </style>
 <link rel="stylesheet" href="pc.css">
 </head>
@@ -1114,7 +1120,8 @@
             <button type="button" class="rel-tab" id="rel-tab-arquivo" onclick="abaRel('arquivo')"><svg class="ic-sm" viewBox="0 0 24 24"><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z"/></svg> Arquivados</button>
           </div>
 
-          <div class="em-and"><b>Em andamento</b><button type="button" onclick="mudarAbaMenu('faa')">+ Nova FAA</button></div>
+          <div class="em-and"><b>Em andamento</b><span style="display:flex;gap:18px;align-items:center"><button type="button" id="btn-sel" onclick="alternarSel()">Selecionar</button><button type="button" onclick="mudarAbaMenu('faa')">+ Nova FAA</button></span></div>
+          <div class="sel-bar" id="sel-bar" hidden><b id="sel-n">0 selecionadas</b><button type="button" class="mini-btn" onclick="selTodas()">Todas</button><button type="button" class="mini-btn pri" onclick="juntarFaas()">Gerar PDF único</button><button type="button" class="mini-btn" onclick="alternarSel()">Cancelar</button></div>
 
           <div id="box-pesquisa-painel" style="display:flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 20px;">
             <div style="flex:1; min-width: 260px; position:relative;">
@@ -2251,7 +2258,7 @@ const PASTAS = {
 };
 let arqCat = null;
 
-function abaRel(a) {
+function abaRel(a) { if (MODO_SEL) { MODO_SEL = false; SEL.clear(); atualizarSel(); }
   relAba = a; const ar = a === 'arquivo';
   $('rel-tab-ativos').classList.toggle('active', !ar); $('rel-tab-arquivo').classList.toggle('active', ar);
   $('box-pesquisa-painel').style.display = ar ? 'none' : 'flex'; 
@@ -2373,6 +2380,7 @@ function renderAtivos(resetPag) {
   if (RELPAG < 1) RELPAG = 1;
   const pagina = lista.slice((RELPAG - 1) * REL_POR_PAG, RELPAG * REL_POR_PAG);
 
+  SEL_VIS = lista;
   $('rel-lista').innerHTML = lista.length ? REL_HEAD + pagina.map(itemRel).join('') : '<p class="mut" style="text-align:center; padding: 20px;">Nenhum registo encontrado.</p>';
   renderPager(lista.length, totalPag); relSyncChips();
 }
@@ -2394,7 +2402,7 @@ async function carregarArquivo(reset) {
 
 function renderArquivo() {
   $('rel-pag').hidden = true;
-  $('rel-lista').innerHTML = ARQ.length ? REL_HEAD + ARQ.map(itemRel).join('') : '<p class="mut" style="text-align:center; padding: 20px;">Nada encontrado nesta pasta.</p>';
+  SEL_VIS = ARQ; $('rel-lista').innerHTML = ARQ.length ? REL_HEAD + ARQ.map(itemRel).join('') : '<p class="mut" style="text-align:center; padding: 20px;">Nada encontrado nesta pasta.</p>';
   const mais = ARQ.length < ARQ_TOTAL;
   $('rel-mais').style.display = ARQ.length ? '' : 'none'; $('rel-mais-txt').textContent = 'Mostrando ' + ARQ.length + ' de ' + ARQ_TOTAL; $('rel-mais').querySelector('button').style.display = mais ? '' : 'none';
 }
@@ -2417,6 +2425,34 @@ function opcoesStatus(r) {
   return o;
 }
 
+/* ===== Selecionar várias FAAs e juntar tudo num único PDF ===== */
+let MODO_SEL = false, SEL_VIS = []; const SEL = new Set();
+function selBox(r) { return r.categoria === 'faa' ? '<label class="sel-quad" title="Selecionar"><input type="checkbox" data-sel="' + r.id + '"' + (SEL.has(r.id) ? ' checked' : '') + ' aria-label="Selecionar FAA"></label>' : ''; }
+function atualizarSel() { const n = SEL.size; $('sel-n').textContent = n + (n === 1 ? ' selecionada' : ' selecionadas'); $('sel-bar').hidden = !MODO_SEL; $('btn-sel').textContent = MODO_SEL ? 'Cancelar' : 'Selecionar'; }
+function alternarSel() { MODO_SEL = !MODO_SEL; if (!MODO_SEL) SEL.clear(); atualizarSel(); rerender(); }
+function selTodas() {
+  const ids = SEL_VIS.filter(r => r.categoria === 'faa').map(r => r.id), todas = ids.length > 0 && ids.every(id => SEL.has(id));
+  ids.forEach(id => { if (todas) SEL.delete(id); else SEL.add(id); }); atualizarSel(); rerender();
+}
+function juntarFaas() {
+  if (!SEL.size) return aviso('Marque ao menos uma FAA nos quadradinhos.');
+  if (!window.jspdf) return aviso('A biblioteca de PDF não carregou. Verifique a internet.');
+  const achar = id => REL.find(x => x.id === id) || ARQ.find(x => x.id === id) || BUSCA_REC[id];
+  const ordem = SEL_VIS.filter(r => SEL.has(r.id)).map(r => r.id); SEL.forEach(id => { if (!ordem.includes(id)) ordem.push(id); });
+  const mapa = new Map(), obs = [];
+  ordem.map(achar).filter(Boolean).forEach(r => {
+    const o = registoParaPdf(r);
+    let itens = o && o.faa && o.faa.length ? o.faa : null;
+    if (!itens) { const [y, m, d] = String(r.data).slice(0, 10).split('-').map(Number); itens = [{ nome: String(r.descricao || '').replace(/^FAAs?:\s*/i, '').trim() || 'FAA', datas: [y * 10000 + m * 100 + d] }]; }
+    itens.forEach(p => { const k = String(p.nome).trim().toLowerCase(), e = mapa.get(k) || { nome: String(p.nome).trim(), datas: [] }; p.datas.forEach(x => { if (!e.datas.includes(x)) e.datas.push(x); }); mapa.set(k, e); });
+    if (o && String(o.obs || '').trim()) obs.push(String(o.obs).trim());
+  });
+  if (!mapa.size) return aviso('Não consegui ler as FAAs selecionadas.');
+  const faa = [...mapa.values()].map(e => ({ nome: e.nome, datas: e.datas.sort((a, b) => a - b) }));
+  const res = construirPdf({ obito: false, aba: 'faa', faa, same: [], prov: [], obs: [...new Set(obs)].join('\n'), dataTxt: hoje(), nomeProv: nomeUsuario(), hora: new Date().toLocaleTimeString('pt-BR') });
+  if (res) entregarPdf(res.doc.output('blob'), res.nome, 'baixar');
+}
+
 function itemRel(r) {
   const sk = statusDe(r), st = ST[sk], dono = r.user_id === uid, hoje0 = isoHoje(), dias = diasEntre(baseDe(r), hoje0), P = prazoDe(r), urg = ehUrgente(r), venc = somaDias(baseDe(r), P), conc = r.status === 'concluido', alerta = emAlerta(r);
   const fim = conc && r.concluido_em ? diasEntre(baseDe(r), isoDe(new Date(r.concluido_em))) : dias;
@@ -2433,10 +2469,10 @@ function itemRel(r) {
     </span>`;
 
   return `
-  <div class="rel-item ${isAtrasadoTopo ? 'atrasado-topo' : (sk === 'urgente' ? 'urgente-topo' : '')}">
+  <div class="rel-item ${isAtrasadoTopo ? 'atrasado-topo' : (sk === 'urgente' ? 'urgente-topo' : '')} ${MODO_SEL && SEL.has(r.id) ? 'sel-on' : ''}">
     <div class="rel-row">
       <div class="c-tit">
-        <b class="tit">${esc(r.descricao)}</b>${sk === 'atrasado' ? '<span class="tag-atr">atrasada</span>' : ''}${urg && !conc ? '<span class="tag-urg">jurídico · ' + P + (P === 1 ? ' dia' : ' dias') + '</span>' : ''}
+        <b class="tit">${MODO_SEL ? selBox(r) : ''}${esc(r.descricao)}</b>${sk === 'atrasado' ? '<span class="tag-atr">atrasada</span>' : ''}${urg && !conc ? '<span class="tag-urg">jurídico · ' + P + (P === 1 ? ' dia' : ' dias') + '</span>' : ''}
         <div class="sub">Pedido em <b>${dtBR(r.data)}</b>${r.executor ? ' · ' + esc(r.executor) : ''}</div>
       </div>
       <div class="c-st" data-l="Status">${badge}</div><div class="c-msg">${conc ? 'Concluída' : (restam < 0 ? 'Fora do prazo' : (urg ? 'Prazo curto' : 'No prazo'))}</div>
@@ -2514,7 +2550,7 @@ $('rel-lista').addEventListener('click', e => {
   else if (a === 'del-anx') apagarAnexo(id, Number(b.dataset.a));
   else if (a === 'apagar') apagarRel(id);
 });
-$('rel-lista').addEventListener('change', e => { const i = e.target.closest('[data-anx]'); if (i && i.files && i.files[0]) anexarPdf(Number(i.dataset.anx), i.files[0]); if (i) i.value = ''; });
+$('rel-lista').addEventListener('change', e => { const sq = e.target.closest('[data-sel]'); if (sq) { const id = Number(sq.dataset.sel); if (sq.checked) SEL.add(id); else SEL.delete(id); atualizarSel(); const it = sq.closest('.rel-item'); if (it) it.classList.toggle('sel-on', sq.checked); return; } const i = e.target.closest('[data-anx]'); if (i && i.files && i.files[0]) anexarPdf(Number(i.dataset.anx), i.files[0]); if (i) i.value = ''; });
 document.addEventListener('click', e => { if (MENU_ID !== null && !e.target.closest('.st-wrap')) { MENU_ID = null; rerender(); } });
 
 $('rel-alerta').addEventListener('click', e => {
