@@ -2,7 +2,7 @@
 <html lang="pt-BR" data-theme="light">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
   <title>Fluxo - Dashboard & Gestão de Prontuários</title>
   <meta name="theme-color" content="#0d9488">
   <link rel="manifest" href="manifest.json">
@@ -854,8 +854,35 @@
   .sel-bar { width: max-content; position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); z-index: 120; display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; max-width: calc(100vw - 24px); padding: 10px 14px; border-radius: 20px; background: var(--card); color: var(--tx); border: 1px solid var(--bd); box-shadow: 0 12px 36px rgba(0,0,0,.28); }
   .sel-bar[hidden] { display: none; }
   .sel-bar b { font-size: 14px; }
+  /* ===== Escala completa: tela com fundo desfocado ===== */
+  .ec-fundo { position: fixed; inset: 0; z-index: 300; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(15,23,42,.28); -webkit-backdrop-filter: blur(12px) saturate(120%); backdrop-filter: blur(12px) saturate(120%); }
+  .ec-fundo[hidden] { display: none; }
+  .ec-box { width: 100%; max-width: 1180px; max-height: 92vh; max-height: 92dvh; overflow: auto; background: var(--card); color: var(--tx); border: 1px solid var(--bd); border-radius: 26px; padding: 18px 20px 22px; box-shadow: 0 30px 80px rgba(0,0,0,.35); }
+  .ec-topo { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+  .ec-topo b { font-size: 20px; } .ec-topo small { display: block; color: var(--mut); margin-top: 2px; }
+  .ec-x { width: 40px; height: 40px; flex-shrink: 0; border: 0; border-radius: 50%; background: var(--bg); color: var(--tx); font-size: 22px; line-height: 1; cursor: pointer; }
+  .ec-nav { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 12px 0 8px; }
+  .ec-nav #ec-sem { font-weight: 800; min-width: 110px; text-align: center; }
+  .ec-setores { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 10px; }
+  .ec-setores .mini-btn { flex: none; }
+  .ec-dias { display: grid; grid-template-columns: repeat(var(--nd, 5), minmax(0, 1fr)); gap: 10px; }
+  .ec-dia { border: 1px solid var(--bd); border-radius: 18px; background: var(--bg); padding: 12px; min-width: 0; }
+  .ec-dia.hoje { outline: 2px solid var(--pri); outline-offset: -1px; }
+  .ec-dia h4 { margin: 0 0 8px; font-size: 12px; letter-spacing: .05em; text-transform: uppercase; color: var(--mut); display: flex; justify-content: space-between; gap: 6px; }
+  .ec-dia h4 b { color: var(--tx); font-size: 14px; }
+  .ec-st { margin: 8px 0 2px; font-size: 11px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: var(--pri); }
+  .ec-p { padding: 7px 0; border-top: 1px solid var(--bd); } .ec-st + .ec-p { border-top: 0; }
+  .ec-p b { display: block; font-size: 14px; } .ec-p.eu b { color: var(--pri); }
+  .ec-p ul { margin: 3px 0 0; padding-left: 16px; font-size: 13px; color: var(--mut); }
+  .ec-vazio { color: var(--mut); font-size: 13px; opacity: .8; }
+  @media (max-width: 900px) { .ec-dias { grid-template-columns: 1fr; } .ec-fundo { padding: 10px; } .ec-box { max-height: 94vh; max-height: 94dvh; padding: 14px; border-radius: 24px; } }
+  .ec-cab { position: sticky; top: -18px; z-index: 2; margin: -18px -20px 0; padding: 18px 20px 4px; background: var(--card); border-radius: 26px 26px 0 0; }
+  .ec-dia { scroll-margin-top: 190px; }
+  @media (max-width: 900px) { .ec-cab { top: -14px; margin: -14px -14px 0; padding: 14px 14px 4px; border-radius: 24px 24px 0 0; } }
 </style>
 <link rel="stylesheet" href="pc.css">
+<link rel="stylesheet" href="mobile.css">
+<meta name="theme-color" content="#0d9488">
 </head>
 <body>
 <canvas id="bg-canvas"></canvas>
@@ -1105,7 +1132,7 @@
             <div class="card" id="escala-card" style="margin-bottom:0" hidden>
               <div class="esc-cab">
                 <div><h2 style="font-size:16px">Escala de hoje</h2><small class="mut" id="escala-sub"></small></div>
-                <div class="esc-acoes"><button type="button" class="mini-btn esc-seta" onclick="escalaRolar(-1)" aria-label="Rolar para a esquerda">‹</button><button type="button" class="mini-btn esc-seta" onclick="escalaRolar(1)" aria-label="Rolar para a direita">›</button><button type="button" class="mini-btn" id="esc-expandir" onclick="escalaExpandir()" aria-expanded="false" title="Mostrar todas as pessoas, crescendo para baixo">Expandir <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px"><path d="M6 9l6 6 6-6"/></svg></button><button type="button" class="mini-btn" onclick="window.location.href='calendario.html?v=hoje'" title="Ver a escala e o dia de hoje no calendário">Ver mais</button><a class="mini-btn" href="escala.html">Abrir escala</a></div>
+                <div class="esc-acoes"><button type="button" class="mini-btn esc-seta" onclick="escalaRolar(-1)" aria-label="Rolar para a esquerda">‹</button><button type="button" class="mini-btn esc-seta" onclick="escalaRolar(1)" aria-label="Rolar para a direita">›</button><button type="button" class="mini-btn" onclick="abrirEscalaCompleta()" title="Ver a escala da semana inteira">Semana completa</button><button type="button" class="mini-btn" id="esc-expandir" onclick="escalaExpandir()" aria-expanded="false" title="Mostrar todas as pessoas, crescendo para baixo">Expandir <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px"><path d="M6 9l6 6 6-6"/></svg></button><button type="button" class="mini-btn" onclick="window.location.href='calendario.html?v=hoje'" title="Ver a escala e o dia de hoje no calendário">Ver mais</button><a class="mini-btn" href="escala.html">Abrir escala</a></div>
               </div>
               <div class="esc-setores" id="esc-setores"></div>
               <div class="esc-grid" id="escala-grid"></div>
@@ -1512,6 +1539,76 @@ function renderEscalaHoje() {
     const sub = (x.semana_nome || ('Semana ' + x.semana_numero)) + (x.minha_escala ? '' : ' · escala de ' + (x.dono_nome || x.dono_usuario)) + (x.troca ? ' · troca' : '');
     return '<div class="esc-bloco' + (x.eu ? ' eu' : '') + '" data-i="' + i + '" role="button" tabindex="0" title="Ver a lista completa"><div class="esc-quem"><span class="esc-av">' + esc(nome.trim().charAt(0).toUpperCase()) + '</span><div style="min-width:0"><b>' + esc(x.eu ? 'Você' : nome) + '</b><small>' + esc(sub) + '</small></div>' + (x.eu ? '<span class="esc-tag">hoje</span>' : (x.convidado ? '<span class="esc-tag conv">convidado</span>' : '')) + '</div><div class="esc-tarefa' + (t ? '' : ' vazia') + '">' + (t ? esc(t) : 'Sem função hoje') + '</div><div class="esc-ver">Ver lista ›</div></div>';
   }).join('');
+}
+
+
+/* ===== Escala completa (semana inteira, com fundo desfocado) ===== */
+const EC = { ini: null, setor: '', dados: [], fds: null };
+const ecIso = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+const ecSeg = d => { const x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return x; };
+function ecMontar() {
+  let f = document.getElementById('ec-fundo'); if (f) return f;
+  f = document.createElement('div'); f.id = 'ec-fundo'; f.className = 'ec-fundo'; f.hidden = true;
+  f.innerHTML = '<div class="ec-box" role="dialog" aria-modal="true" aria-label="Escala da semana"><div class="ec-cab"><div class="ec-topo"><div><b>Escala da semana</b><small id="ec-sub"></small></div><button type="button" class="ec-x" data-ec="fechar" aria-label="Fechar">×</button></div>' +
+    '<div class="ec-nav"><button type="button" class="mini-btn" data-ec="ant" aria-label="Semana anterior">‹</button><span id="ec-sem"></span><button type="button" class="mini-btn" data-ec="prox" aria-label="Próxima semana">›</button><button type="button" class="mini-btn" data-ec="hoje">Hoje</button><button type="button" class="mini-btn" data-ec="fds" id="ec-fds">Sáb e Dom</button></div>' +
+    '<div class="ec-setores" id="ec-setores"></div></div><div class="ec-dias" id="ec-dias"></div></div>';
+  document.body.appendChild(f);
+  f.addEventListener('click', e => {
+    if (e.target === f) return ecFechar();
+    const s = e.target.closest('[data-setor-ec]'); if (s) { EC.setor = s.dataset.setorEc; return ecRender(); }
+    const b = e.target.closest('[data-ec]'); if (!b) return;
+    const k = b.dataset.ec;
+    if (k === 'fechar') ecFechar();
+    else if (k === 'ant' || k === 'prox') { EC.ini = new Date(EC.ini.getFullYear(), EC.ini.getMonth(), EC.ini.getDate() + (k === 'ant' ? -7 : 7)); ecCarregar(); }
+    else if (k === 'hoje') { EC.ini = ecSeg(new Date()); ecCarregar(); }
+    else if (k === 'fds') { EC.fds = !ecMostraFds(); ecRender(); }
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !f.hidden) ecFechar(); });
+  return f;
+}
+function ecFechar() { const f = document.getElementById('ec-fundo'); if (f) f.hidden = true; document.body.style.overflow = ''; }
+function ecMostraFds() { return EC.fds === null ? EC.dados.some(x => { const d = new Date(x.data + 'T00:00:00').getDay(); return d === 0 || d === 6; }) : EC.fds; }
+async function abrirEscalaCompleta() {
+  const f = ecMontar(); EC.ini = ecSeg(new Date()); EC.setor = ESC_SETOR || ''; EC.fds = null; EC.dados = [];
+  f.hidden = false; document.body.style.overflow = 'hidden';
+  if (!ESC_SETORES.length) { const r = await db.rpc('setores_listar'); if (Array.isArray(r.data)) ESC_SETORES = r.data; }
+  await ecCarregar(true);
+}
+async function ecCarregar(rolar) {
+  const ini = ecIso(EC.ini), dias = document.getElementById('ec-dias'); dias.innerHTML = '<div class="ec-vazio">Carregando…</div>';
+  const [a, b] = await Promise.all([db.rpc('escala_semana_geral', { p_ini: ini }), db.rpc('escala_ciclo_geral', { p_ini: ini })]);
+  const man = Array.isArray(a.data) ? a.data : [], cic = Array.isArray(b.data) ? b.data : [];
+  const chave = x => x.data + '|' + x.setor_id + '|' + String(x.nome).trim().toLowerCase(), tem = new Set(man.map(chave));
+  EC.dados = man.concat(cic.filter(x => !tem.has(chave(x))));
+  ecRender(rolar);
+}
+function ecRender(rolar) {
+  const NOMES = ['Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado', 'Domingo'], hoje = isoHoje();
+  const fds = ecMostraFds(), nd = fds ? 7 : 5, fim = new Date(EC.ini.getFullYear(), EC.ini.getMonth(), EC.ini.getDate() + 6);
+  const fmt = d => String(d.getDate()).padStart(2, '0') + '/' + String(d.getMonth() + 1).padStart(2, '0');
+  document.getElementById('ec-sem').textContent = fmt(EC.ini) + ' – ' + fmt(fim);
+  document.getElementById('ec-sub').textContent = EC.setor ? (ESC_SETORES.find(s => String(s.id) === String(EC.setor)) || {}).nome || '' : 'Todos os setores';
+  document.getElementById('ec-fds').classList.toggle('pri', fds);
+  document.getElementById('ec-setores').innerHTML = ESC_SETORES.length ? [{ id: '', nome: 'Todos' }].concat(ESC_SETORES).map(s => '<button type="button" class="mini-btn' + (String(s.id) === String(EC.setor) ? ' pri' : '') + '" data-setor-ec="' + esc(String(s.id)) + '">' + esc(s.nome) + '</button>').join('') : '';
+  const lista = EC.setor ? EC.dados.filter(x => String(x.setor_id) === String(EC.setor)) : EC.dados;
+  const el = document.getElementById('ec-dias'); el.style.setProperty('--nd', nd);
+  let h = '';
+  for (let i = 0; i < nd; i++) {
+    const d = new Date(EC.ini.getFullYear(), EC.ini.getMonth(), EC.ini.getDate() + i), iso = ecIso(d), doDia = lista.filter(x => x.data === iso);
+    const porSetor = new Map(); doDia.forEach(x => { const k = x.setor || ''; if (!porSetor.has(k)) porSetor.set(k, []); porSetor.get(k).push(x); });
+    h += '<div class="ec-dia' + (iso === hoje ? ' hoje' : '') + '" data-iso="' + iso + '"><h4>' + NOMES[i] + '<b>' + fmt(d) + '</b></h4>';
+    if (!doDia.length) h += '<div class="ec-vazio">Ninguém escalado</div>';
+    porSetor.forEach((ps, nomeSetor) => {
+      if (!EC.setor && ESC_SETORES.length > 1) h += '<div class="ec-st">' + esc(nomeSetor) + '</div>';
+      ps.sort((u, v) => ((v.eu ? 1 : 0) - (u.eu ? 1 : 0)) || String(u.nome).localeCompare(String(v.nome))).forEach(x => {
+        const it = escTarefasDia(x.tipo), itens = it.length ? it : [String(x.tipo)];
+        h += '<div class="ec-p' + (x.eu ? ' eu' : '') + '"><b>' + esc(x.eu ? 'Você' : x.nome) + '</b><ul>' + itens.map(t => '<li>' + esc(t) + '</li>').join('') + '</ul></div>';
+      });
+    });
+    h += '</div>';
+  }
+  el.innerHTML = h;
+  if (rolar) { const t = el.querySelector('.ec-dia.hoje'); if (t && window.innerWidth <= 900) setTimeout(() => t.scrollIntoView({ block: 'start' }), 60); }
 }
 
 function escalaRolar(dir) { const g = $('escala-grid'); if (g) g.scrollBy({ left: dir * Math.max(200, g.clientWidth * 0.8), behavior: 'smooth' }); }
@@ -3609,5 +3706,6 @@ function registoParaPdf(r) {
 })();
 </script>
 <script src="email-gate.js"></script>
+<script src="mobile.js"></script>
 </body>
 </html>

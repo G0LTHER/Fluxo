@@ -2,7 +2,7 @@
 <html lang="pt-BR" data-theme="light">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
   <title>Fluxo - Calendário</title>
   <meta name="theme-color" content="#0d9488">
   <link rel="manifest" href="manifest.json">
@@ -234,6 +234,8 @@
     .lin { grid-template-columns: 1fr; }
   }
   </style>
+<link rel="stylesheet" href="mobile.css">
+<meta name="theme-color" content="#0d9488">
 </head>
 <body>
 <div class="app">
@@ -469,6 +471,13 @@ function montarItens(ini, fim) {
 }
 
 /* ---------- grade (mês/semana) ---------- */
+const ehCel = () => window.matchMedia('(max-width: 760px)').matches;
+function pontos(segs, i) {
+  if (!ehCel()) return '';
+  const v = segs.filter(s => s.c0 <= i && i <= s.c1); if (!v.length) return '';
+  const vistos = {}, u = []; v.forEach(s => { if (!vistos[s.it.cls]) { vistos[s.it.cls] = 1; u.push(s); } });
+  return '<span class="pts">' + u.slice(0, 4).map(s => '<i class="pt ' + s.it.cls + '"></i>').join('') + (v.length > 1 ? '<small>' + v.length + '</small>' : '') + '</span>';
+}
 function semanaHTML(d0, itens, maxLanes, refMes) {
   const dias = Array.from({ length: 7 }, (_, i) => somaDias(d0, i)), d6 = dias[6];
   const segs = itens.filter(it => it.ini <= d6 && it.fim >= d0).map(it => ({ it, c0: Math.max(0, diasEntre(d0, it.ini)), c1: Math.min(6, diasEntre(d0, it.fim)), ci: it.ini < d0, cf: it.fim > d6 }));
@@ -706,7 +715,7 @@ $('vista').addEventListener('click', e => {
   if (k) return abrirItem(ITENS[k.dataset.k]);
   const d = e.target.closest('[data-d]');
   if (d) {
-    if (d.classList.contains('dnum') || d.classList.contains('mais') || d.classList.contains('p-dia')) return irPara(d.dataset.d, 'hoje');
+    if ((ehCel() && d.classList.contains('dia')) || d.classList.contains('dnum') || d.classList.contains('mais') || d.classList.contains('p-dia')) return irPara(d.dataset.d, 'hoje');
     S.sel = d.dataset.d; document.querySelectorAll('.dia.sel').forEach(x => x.classList.remove('sel')); d.classList.add('sel'); $('ir-data').value = S.sel;
   }
   if (e.target.id === 'btn-ev-dia') abrirForm(null, S.sel);
@@ -799,5 +808,6 @@ window.addEventListener('DOMContentLoaded', async () => {
   let rz; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(render2, 150); });
 });
 </script>
+<script src="mobile.js"></script>
 </body>
 </html>

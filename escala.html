@@ -2,7 +2,7 @@
 <html lang="pt-BR" data-theme="light">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
   <title>Fluxo - Escala</title>
   <meta name="theme-color" content="#0d9488">
   <link rel="manifest" href="manifest.json">
@@ -191,8 +191,28 @@
     .w-num { font-size: 42px; }
   }
 
-  </style>
+    /* celular: a semana aparece inteira (sem rolar para o lado), um cartão por dia ou por pessoa */
+  @media (max-width: 760px) {
+    .planilha { overflow: visible; border: 0; margin-top: 10px; }
+    .planilha table, .planilha tbody, .planilha tr { display: block; min-width: 0; width: 100%; }
+    .planilha thead { display: none; }
+    .grade tr { display: flex; flex-direction: column; gap: 10px; }
+    .grade td.t-cel { display: block; min-width: 0 !important; height: auto !important; border: 1px solid var(--bd); border-left: 4px solid var(--c, var(--pri)); border-radius: 16px; background: var(--card); padding: 12px 14px; }
+    .grade td.t-cel::before { content: attr(data-dia); display: block; margin-bottom: 6px; font-size: 12px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; color: var(--mut); }
+    .grade .t-nome { white-space: normal; padding: 7px 0; }
+    .grade .t-fun { font-size: 13px; }
+    .grade .t-mais { text-align: left; line-height: 1.2; font-size: 22px; }
+    .planilha table:not(.grade) tr { border: 1px solid var(--bd); border-radius: 16px; background: var(--card); margin-bottom: 10px; padding: 10px; }
+    .planilha table:not(.grade) td { display: block; border: 0; padding: 3px 0; }
+    .planilha table:not(.grade) td.pes { position: static; min-width: 0; background: none; padding: 0 0 6px; }
+    .planilha table:not(.grade) td[data-dia] { display: flex; align-items: center; gap: 10px; }
+    .planilha table:not(.grade) td[data-dia]::before { content: attr(data-dia); width: 78px; flex-shrink: 0; font-size: 12px; font-weight: 800; color: var(--mut); }
+    .planilha table:not(.grade) td[data-dia] input { flex: 1; min-width: 0; }
+  }
+</style>
   <link rel="stylesheet" href="pc.css">
+<link rel="stylesheet" href="mobile.css">
+<meta name="theme-color" content="#0d9488">
 </head>
 <body>
   <!-- MENU LATERAL (o mesmo do menu.html) -->
@@ -316,7 +336,7 @@ function renderPlanilha() {
     const rm = conv ? 'tirarConvidado(' + Number(p.cid) + ')' : "tirarPessoa('" + esc(p.usuario) + "')";
     h += '<tr><td class="pes"><div class="pn"><span class="av' + (conv ? ' conv' : '') + '">' + esc((p.nome || '?').charAt(0).toUpperCase()) + '</span><span>' + esc(p.nome) + (conv ? ' <small class="tag-conv">convidado</small>' : '') + '</span><button type="button" class="rm" title="Tirar do setor" onclick="' + rm + '">✕</button></div></td>';
     for (let i = 0; i < 7; i++) { const iso = isoDe(new Date(SEMANA.getFullYear(), SEMANA.getMonth(), SEMANA.getDate() + i)), ov = mapa[chave + '|' + iso] || '', cv = ov ? '' : cicloValor(conv ? 'c:' + p.cid : 'u:' + String(p.usuario).toLowerCase(), iso), v = ov || cv;
-      h += '<td><input list="tipos" maxlength="60" value="' + esc(v) + '" class="' + (v ? 'tem' : '') + (cv ? ' ciclo' : '') + '" ' + (conv ? 'data-c="' + Number(p.cid) + '"' : 'data-u="' + esc(p.usuario) + '"') + ' data-d="' + iso + '" placeholder="—" aria-label="' + esc(p.nome) + ' ' + DIAS[i] + '"></td>'; }
+      h += '<td data-dia="' + DIAS[i] + ' ' + iso.slice(8, 10) + '/' + iso.slice(5, 7) + '"><input list="tipos" maxlength="60" value="' + esc(v) + '" class="' + (v ? 'tem' : '') + (cv ? ' ciclo' : '') + '" ' + (conv ? 'data-c="' + Number(p.cid) + '"' : 'data-u="' + esc(p.usuario) + '"') + ' data-d="' + iso + '" placeholder="—" aria-label="' + esc(p.nome) + ' ' + DIAS[i] + '"></td>'; }
     h += '</tr>';
   });
   h += '</tbody></table></div>';
@@ -389,7 +409,7 @@ function renderCiclo() {
   h += '<div class="planilha"><table class="grade"><thead><tr>' + DIAS_L2.map(d => '<th>' + d + '</th>').join('') + '</tr></thead><tbody><tr>';
   for (let i = 0; i < 7; i++) {
     const q = ls.filter(l => diaTem((l.dias || [])[i]));
-    h += '<td class="t-cel" style="--c:var(--pri);height:200px;min-width:150px" data-i="' + i + '">' + (q.length ? q.map(l => { const tr = tarefasDoDia(l.dias[i]); return '<div class="t-nome" title="' + esc(l.nome + (tr.length ? ': ' + tr.join(', ') : '')) + '"><b>' + esc(l.nome) + '</b>' + (tr.length ? '<span class="t-fun">' + tr.map(t => '• ' + esc(t)).join('<br>') + '</span>' : '') + '</div>'; }).join('') : '<div class="t-mais">+</div>') + '</td>';
+    h += '<td class="t-cel" style="--c:var(--pri);height:200px;min-width:150px" data-dia="' + DIAS_L2[i] + '" data-i="' + i + '">' + (q.length ? q.map(l => { const tr = tarefasDoDia(l.dias[i]); return '<div class="t-nome" title="' + esc(l.nome + (tr.length ? ': ' + tr.join(', ') : '')) + '"><b>' + esc(l.nome) + '</b>' + (tr.length ? '<span class="t-fun">' + tr.map(t => '• ' + esc(t)).join('<br>') + '</span>' : '') + '</div>'; }).join('') : '<div class="t-mais">+</div>') + '</td>';
   }
   h += '</tr></tbody></table></div>';
   h += '<div class="linha" style="margin-top:10px">' + (tem(CSEM) && NS > 1 ? '<button type="button" class="ghost" onclick="cicVigente()">★ Esta semana do calendário é a Semana ' + CSEM + '</button><button type="button" class="ghost" onclick="abrirCopiarSemana()">⧉ Copiar Semana ' + CSEM + ' para…</button>' : '') + (tem(CSEM) ? '<button type="button" class="ghost perigo" onclick="cicLimpar()">Limpar Semana ' + CSEM + '</button>' : '') + '</div>';
@@ -513,5 +533,6 @@ async function tirarConvidado(id) {
 const fotoOk = f => (typeof f === 'string' && /^data:image\//.test(f)) ? f : '';
 let tPessoasMenu = null;
 </script>
+<script src="mobile.js"></script>
 </body>
 </html>
