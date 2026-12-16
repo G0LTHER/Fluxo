@@ -1,0 +1,4 @@
+# A tela de login chama esta função sem sessão, então a verificação de JWT fica desligada.
+# A ação "confirmar" valida o login dentro do próprio código.
+[functions.recuperar-senha]
+verify_jwt = false

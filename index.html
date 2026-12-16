@@ -94,6 +94,48 @@
     .hero{margin-left:0}
     .foot{display:none}
   }
+
+  /* ===== versão CELULAR: faixa escura com desenho, folha branca curva, campos em cartões ===== */
+  .logo-cel,.tit-cel{display:none}
+  @media (max-width:899px){
+    html,body{background:var(--bg)}
+    body{padding:0!important;align-items:stretch}
+    .web{width:100%;display:flex;justify-content:center}
+    .app{padding:0!important;overflow:hidden;min-height:100dvh;max-width:none;border-radius:0;box-shadow:none}
+    .topo{position:relative;display:grid;grid-template-columns:44px 1fr 44px;align-items:start;margin:0;
+      height:calc(168px + env(safe-area-inset-top,0px));padding:calc(14px + env(safe-area-inset-top,0px)) 12px 0;
+      background-color:#0c0c0e;
+      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='%23202024'%3E%3Ccircle cx='25' cy='25' r='22'/%3E%3Cpath d='M50 0h50v50A50 50 0 0 1 50 0z'/%3E%3Cpath d='M0 100V50a50 50 0 0 1 50 50z'/%3E%3Crect x='60' y='60' width='30' height='30' rx='3' transform='rotate(45 75 75)'/%3E%3C/g%3E%3C/svg%3E");
+      background-size:96px 96px;transition:height .25s}
+    .topo::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:72px;background:var(--bg);border-top-left-radius:76px;pointer-events:none}
+    .topo>*{position:relative;z-index:1}
+    .topo h1{align-self:start;color:#fff;font-size:26px;font-weight:300;letter-spacing:0;line-height:44px}
+    .topo .ic-btn{color:#fff}.topo .ic-btn:active{background:rgba(255,255,255,.14)}
+    .app[data-tela="entrar"] .topo{height:calc(260px + env(safe-area-inset-top,0px))}
+    .app[data-tela="entrar"] .topo h1{visibility:hidden}
+    .app[data-tela="entrar"] .logo-cel{display:grid}
+    .logo-cel{position:absolute;left:50%;top:calc(78px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:1;
+      width:72px;height:72px;border-radius:22px;background:#fff;color:#0c0c0e;place-items:center;font-size:36px;font-weight:700;letter-spacing:-.04em}
+    .app>section{display:flex;flex-direction:column;flex:1;padding:4px max(24px,calc((100% - 440px)/2)) 22px}
+    .app>section[hidden]{display:none}
+    .app>.espaco,.app>.foot{display:none}
+    .marca{margin:2px 0 10px}.marca b{display:none}
+    .tit-cel{display:block;text-align:center;font-size:30px;font-weight:400;letter-spacing:-.02em;margin-bottom:6px}
+    form{margin-top:14px;gap:14px}
+    form>div:has(>label.l),.dois>div{background:var(--inp);border-radius:16px;padding:12px 16px 8px;box-shadow:0 6px 22px rgba(20,20,45,.08)}
+    :root[data-theme="dark"] form>div:has(>label.l),:root[data-theme="dark"] .dois>div{box-shadow:none;border:1px solid var(--bd)}
+    form>div:has(>label.l):focus-within,.dois>div:focus-within{box-shadow:0 0 0 1.5px var(--tx),0 6px 22px rgba(20,20,45,.08)}
+    label.l{font-size:13px;font-weight:500;margin-bottom:2px}
+    .campo input,.campo input:focus{height:30px;padding:0;border:0;border-radius:0;background:transparent;font-size:16px;box-shadow:none}
+    .campo.eye input{padding-right:40px}
+    .eye button{right:-10px;top:-8px}
+    .dois{gap:12px}
+    .otp input{background:var(--inp)}
+    .dica{margin:4px 0 2px}
+    .btn{height:52px;border-radius:14px;font-weight:600;margin-top:6px}
+    .rodape{margin-top:auto;padding-top:22px}
+    .app[data-tela="entrar"] .rodape{padding-top:30px}
+  }
   [hidden]{display:none!important}
 </style>
 </head>
@@ -107,16 +149,17 @@
   </div>
   <small>© 2026 Fluxo · Ruan Henrique</small>
 </aside>
-<main class="app">
+<main class="app" data-tela="entrar">
   <div class="topo">
     <button class="ic-btn" id="voltar" type="button" aria-label="Voltar" style="visibility:hidden"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
     <h1 id="titulo">Entrar</h1>
+    <div class="logo-cel" aria-hidden="true">F</div>
     <button class="ic-btn" id="btn-tema" type="button" aria-label="Alternar tema claro e escuro"><svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg></button>
   </div>
 
   <!-- ENTRAR -->
   <section data-tela="entrar">
-    <div class="marca"><b>Fluxo</b><p>Entre com o seu utilizador ou e-mail.</p></div>
+    <div class="marca"><b>Fluxo</b><h2 class="tit-cel">Entrar</h2><p>Entre com o seu utilizador ou e-mail.</p></div>
     <form id="f-entrar" novalidate>
       <div><label class="l" for="e-id">Utilizador ou e-mail</label>
         <div class="campo"><input type="text" id="e-id" placeholder="seu.utilizador ou email@exemplo.com" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false"></div></div>
@@ -239,6 +282,7 @@
   function msg(id, texto, tipo) { const m = $(id); m.className = 'msg' + (texto ? (tipo === 'ok' ? ' o' : ' e') : ''); m.textContent = texto || ''; }
   function ir(t, modo) {
     tela = t; clearInterval(timer);
+    const ap = document.querySelector('.app'); if (ap) ap.dataset.tela = t;
     document.querySelectorAll('[data-tela]').forEach(s => s.hidden = s.dataset.tela !== t);
     $('titulo').textContent = TITULOS[t];
     $('voltar').style.visibility = t === 'entrar' ? 'hidden' : 'visible';
