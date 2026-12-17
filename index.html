@@ -95,6 +95,24 @@
     .foot{display:none}
   }
 
+  /* ===== PC com o estilo do celular: painel escuro com desenhos + folha branca curva + campos em cartões ===== */
+  @media (min-width:900px){
+    .lado,:root[data-theme="dark"] .lado{background-color:#0c0c0e;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='%23202024'%3E%3Ccircle cx='25' cy='25' r='22'/%3E%3Cpath d='M50 0h50v50A50 50 0 0 1 50 0z'/%3E%3Cpath d='M0 100V50a50 50 0 0 1 50 50z'/%3E%3Crect x='60' y='60' width='30' height='30' rx='3' transform='rotate(45 75 75)'/%3E%3C/g%3E%3C/svg%3E");background-size:110px 110px;color:#fff;padding-right:140px}
+    .lado::before,.lado::after,:root[data-theme="dark"] .lado::before,:root[data-theme="dark"] .lado::after{display:none}
+    .lado-marca i,:root[data-theme="dark"] .lado-marca i{background:#fff;color:#0c0c0e;border-radius:14px}
+    .lado h2{text-shadow:0 2px 24px rgba(0,0,0,.5)}
+    .app{position:relative;z-index:1;width:auto;margin-left:-76px;border-radius:76px 0 0 76px}
+    form>div:has(>label.l),.dois>div{background:var(--inp);border-radius:16px;padding:12px 16px 8px;box-shadow:0 6px 22px rgba(20,20,45,.08)}
+    :root[data-theme="dark"] form>div:has(>label.l),:root[data-theme="dark"] .dois>div{box-shadow:none;border:1px solid var(--bd)}
+    form>div:has(>label.l):focus-within,.dois>div:focus-within{box-shadow:0 0 0 1.5px var(--tx),0 6px 22px rgba(20,20,45,.08)}
+    label.l{font-size:13px;font-weight:500;margin-bottom:2px}
+    .campo input,.campo input:focus{height:30px;padding:0;border:0;border-radius:0;background:transparent;font-size:16px;box-shadow:none}
+    .campo.eye input{padding-right:40px}
+    .eye button{right:-10px;top:-8px}
+    .otp input{background:var(--inp)}
+    .btn{height:52px;border-radius:14px;font-weight:600;margin-top:6px}
+  }
+
   /* ===== versão CELULAR: faixa escura com desenho, folha branca curva, campos em cartões ===== */
   .logo-cel,.tit-cel{display:none}
   @media (max-width:899px){
@@ -159,16 +177,16 @@
 
   <!-- ENTRAR -->
   <section data-tela="entrar">
-    <div class="marca"><b>Fluxo</b><h2 class="tit-cel">Entrar</h2><p>Entre com o seu utilizador ou e-mail.</p></div>
+    <div class="marca"><b>Fluxo</b><h2 class="tit-cel">Entrar</h2><p>Entre com o seu utilizador e a sua senha.</p></div>
     <form id="f-entrar" novalidate>
-      <div><label class="l" for="e-id">Utilizador ou e-mail</label>
-        <div class="campo"><input type="text" id="e-id" placeholder="seu.utilizador ou email@exemplo.com" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false"></div></div>
+      <div><label class="l" for="e-id">Utilizador</label>
+        <div class="campo"><input type="text" id="e-id" placeholder="seu.utilizador" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false"></div></div>
       <div><label class="l" for="e-senha">Senha</label>
         <div class="campo eye"><input type="password" id="e-senha" placeholder="Sua senha" autocomplete="current-password">
           <button type="button" data-eye="e-senha" aria-label="Mostrar ou ocultar senha"><svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div>
       <div class="linha">
         <label class="chk"><input type="checkbox" id="e-manter"> Manter-me conectado</label>
-        <a class="lk" data-ir="esqueci">Esqueci a senha</a>
+        <a class="lk" data-ir="redefinir" data-modo="rec">Esqueci a senha</a>
       </div>
       <div class="msg" id="m-entrar" role="alert"></div>
       <button class="btn" type="submit" id="b-entrar">Entrar</button>
@@ -178,14 +196,13 @@
 
   <!-- CRIAR CONTA -->
   <section data-tela="cadastro" hidden>
-    <p class="sub" style="margin-top:12px">Preencha os dados. O e-mail serve para recuperar a senha.</p>
+    <p class="sub" style="margin-top:12px">Escolha um utilizador e uma senha. Depois do primeiro acesso, guarde o código de recuperação em Perfil &gt; Segurança.</p>
     <form id="f-cadastro" novalidate>
       <div class="dois">
         <div><label class="l" for="c-nome">Nome</label><div class="campo"><input type="text" id="c-nome" autocomplete="given-name"></div></div>
         <div><label class="l" for="c-sobrenome">Sobrenome</label><div class="campo"><input type="text" id="c-sobrenome" autocomplete="family-name"></div></div>
       </div>
       <div><label class="l" for="c-user">Utilizador</label><div class="campo"><input type="text" id="c-user" placeholder="3 a 30 caracteres" autocomplete="username" autocapitalize="none" spellcheck="false"></div></div>
-      <div><label class="l" for="c-email">E-mail</label><div class="campo"><input type="email" id="c-email" placeholder="email@exemplo.com" autocomplete="email" autocapitalize="none"></div></div>
       <div><label class="l" for="c-senha">Senha</label>
         <div class="campo eye"><input type="password" id="c-senha" autocomplete="new-password">
           <button type="button" data-eye="c-senha" aria-label="Mostrar ou ocultar senha"><svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
@@ -199,28 +216,13 @@
     <p class="rodape">Já tem conta? <a data-ir="entrar">Entrar</a></p>
   </section>
 
-  <!-- ESQUECI A SENHA -->
-  <section data-tela="esqueci" hidden>
-    <div class="hero"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2.5"/><path d="M7 11V7a5 5 0 0110 0v4"/><circle cx="12" cy="16.5" r="1.2"/></svg></div>
-    <p class="sub">Tudo bem, acontece. Informe o seu utilizador ou e-mail e enviaremos um código para o e-mail confirmado da conta.</p>
-    <form id="f-esqueci" novalidate>
-      <div><label class="l" for="q-id">Utilizador ou e-mail</label>
-        <div class="campo"><input type="text" id="q-id" placeholder="seu.utilizador ou email@exemplo.com" autocomplete="username" autocapitalize="none" spellcheck="false"></div></div>
-      <div class="msg" id="m-esqueci" role="alert"></div>
-      <button class="btn" type="submit" id="b-esqueci">Enviar código</button>
-    </form>
-    <p class="rodape"><a data-ir="redefinir" data-modo="rec">Tenho um código de recuperação</a></p>
-  </section>
-
   <!-- NOVA SENHA -->
   <section data-tela="redefinir" hidden>
-    <p class="sub" id="r-sub" style="margin-top:12px"></p>
+    <p class="sub" id="r-sub" style="margin-top:12px">Informe o utilizador, o código de recuperação (guardado em Perfil &gt; Segurança) e a nova senha. Sem o código não é possível recuperar a conta.</p>
     <form id="f-redefinir" novalidate>
-      <div id="r-id-grupo" hidden><label class="l" for="r-id">Utilizador ou e-mail</label>
+      <div id="r-id-grupo"><label class="l" for="r-id">Utilizador</label>
         <div class="campo"><input type="text" id="r-id" autocomplete="username" autocapitalize="none" spellcheck="false"></div></div>
-      <div id="r-otp-grupo"><label class="l">Código de 6 dígitos</label>
-        <div class="otp" id="otp"><input inputmode="numeric" maxlength="1" autocomplete="one-time-code" aria-label="Dígito 1"><input inputmode="numeric" maxlength="1" aria-label="Dígito 2"><input inputmode="numeric" maxlength="1" aria-label="Dígito 3"><input inputmode="numeric" maxlength="1" aria-label="Dígito 4"><input inputmode="numeric" maxlength="1" aria-label="Dígito 5"><input inputmode="numeric" maxlength="1" aria-label="Dígito 6"></div></div>
-      <div id="r-rec-grupo" hidden><label class="l" for="r-rec">Código de recuperação</label>
+      <div id="r-rec-grupo"><label class="l" for="r-rec">Código de recuperação</label>
         <div class="campo"><input type="text" id="r-rec" placeholder="XXXX-XXXX-XXXX-XXXX" autocapitalize="characters" autocomplete="off" spellcheck="false"></div></div>
       <div><label class="l" for="r-senha">Nova senha</label>
         <div class="campo eye"><input type="password" id="r-senha" autocomplete="new-password">
@@ -231,8 +233,6 @@
           <button type="button" data-eye="r-senha2" aria-label="Mostrar ou ocultar senha"><svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div>
       <div class="msg" id="m-redefinir" role="alert"></div>
       <button class="btn" type="submit" id="b-redefinir">Redefinir senha</button>
-      <p class="reenviar" id="r-reenviar"></p>
-      <p class="reenviar"><a id="r-alt"></a></p>
     </form>
   </section>
 
@@ -250,8 +250,8 @@
   const $ = id => document.getElementById(id);
   const key = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   const ESPECIAL = /[!@#$%^&*(),.?":{}|<>\-_+=~`[\]\\/|;']/;
-  const TITULOS = { entrar: 'Entrar', cadastro: 'Criar conta', esqueci: 'Esqueci a senha', redefinir: 'Nova senha' };
-  let tela = 'entrar', ctx = { usuario: '', email: '', mascarado: '' }, modoRed = 'otp', timer = null;
+  const TITULOS = { entrar: 'Entrar', cadastro: 'Criar conta', redefinir: 'Nova senha' };
+  let tela = 'entrar', timer = null;
 
   // logout explícito: sai, limpa dados e mantém só o tema
   const params = new URLSearchParams(location.search);
@@ -286,10 +286,9 @@
     document.querySelectorAll('[data-tela]').forEach(s => s.hidden = s.dataset.tela !== t);
     $('titulo').textContent = TITULOS[t];
     $('voltar').style.visibility = t === 'entrar' ? 'hidden' : 'visible';
-    ['m-entrar', 'm-cadastro', 'm-esqueci', 'm-redefinir'].forEach(i => msg(i, ''));
-    if (t === 'redefinir') prepararRedefinir(modo);
+    ['m-entrar', 'm-cadastro', 'm-redefinir'].forEach(i => msg(i, ''));
   }
-  $('voltar').onclick = () => ir(tela === 'redefinir' ? 'esqueci' : 'entrar');
+  $('voltar').onclick = () => ir('entrar');
   document.addEventListener('click', e => {
     const a = e.target.closest('[data-ir]'); if (a) { e.preventDefault(); ir(a.dataset.ir, a.dataset.modo); }
     const b = e.target.closest('[data-eye]'); if (b) {
@@ -298,19 +297,14 @@
   });
   function ocupado(btn, on, texto) { btn.disabled = on; btn.textContent = on ? 'Aguarde...' : texto; }
 
-  // ---- identificar por utilizador OU e-mail cadastrado ----
-  async function resolver(ident) {
+  // ---- identificar o utilizador (sem e-mail) ----
+  function resolver(ident) {
     ident = (ident || '').trim();
-    if (!ident) return { erro: 'Informe o utilizador ou e-mail.' };
-    if (!ident.includes('@')) { const u = key(ident); return { usuario: u, email: u + '@' + DOMINIO }; }
+    if (!ident) return { erro: 'Informe o utilizador.' };
     const baixo = ident.toLowerCase();
-    if (baixo.endsWith('@' + DOMINIO)) { const u = key(baixo.split('@')[0]); return { usuario: u, email: baixo }; }
-    const { data, error } = await db.rpc('resolver_login', { p_ident: baixo });
-    if (error || !data || !data.usuario) {
-      if (data && data.erro === 'ambiguo') return { erro: 'Esse e-mail está em mais de uma conta. Use o seu utilizador.' };
-      return { erro: 'E-mail não encontrado ou ainda não confirmado. Entre com o utilizador.' };
-    }
-    return { usuario: data.usuario, email: data.email };
+    if (baixo.includes('@') && !baixo.endsWith('@' + DOMINIO)) return { erro: 'Use só o utilizador (sem e-mail).' };
+    const u = key(baixo.split('@')[0]);
+    return { usuario: u, email: u + '@' + DOMINIO };
   }
   function senhaValida(s) {
     if (s.length < 6) return 'A senha precisa ter ao menos 6 caracteres.';
@@ -326,9 +320,9 @@
   $('f-entrar').onsubmit = async e => {
     e.preventDefault(); msg('m-entrar', '');
     const senha = $('e-senha').value;
-    if (!$('e-id').value.trim() || !senha) return msg('m-entrar', 'Preencha o utilizador (ou e-mail) e a senha.');
+    if (!$('e-id').value.trim() || !senha) return msg('m-entrar', 'Preencha o utilizador e a senha.');
     ocupado($('b-entrar'), true);
-    const r = await resolver($('e-id').value);
+    const r = resolver($('e-id').value);
     if (r.erro) { ocupado($('b-entrar'), false, 'Entrar'); return msg('m-entrar', r.erro); }
     const { error } = await db.auth.signInWithPassword({ email: r.email, password: senha });
     if (error) {
@@ -343,14 +337,13 @@
   $('f-cadastro').onsubmit = async e => {
     e.preventDefault(); msg('m-cadastro', '');
     const u = key($('c-user').value.trim().split('@')[0]), nome = $('c-nome').value.trim(), sobrenome = $('c-sobrenome').value.trim();
-    const mail = $('c-email').value.trim().toLowerCase(), s = $('c-senha').value;
+    const s = $('c-senha').value;
     if (!nome || !sobrenome) return msg('m-cadastro', 'Informe nome e sobrenome.');
     if (!/^[a-z0-9._-]{3,30}$/.test(u)) return msg('m-cadastro', 'Utilizador: 3 a 30 caracteres (letras, números, ponto, _ ou -).');
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail)) return msg('m-cadastro', 'Digite um e-mail válido.');
     const v = senhaValida(s); if (v) return msg('m-cadastro', v);
     if (s !== $('c-senha2').value) return msg('m-cadastro', 'As senhas não coincidem.');
     ocupado($('b-cadastro'), true);
-    const { data, error } = await db.auth.signUp({ email: u + '@' + DOMINIO, password: s, options: { data: { usuario: u, nome, sobrenome, email_contato: mail } } });
+    const { data, error } = await db.auth.signUp({ email: u + '@' + DOMINIO, password: s, options: { data: { usuario: u, nome, sobrenome } } });
     if (error) {
       ocupado($('b-cadastro'), false, 'Criar conta');
       return msg('m-cadastro', error.message.toLowerCase().includes('already') ? 'Esse utilizador já existe.' : 'Erro: ' + error.message);
@@ -360,82 +353,20 @@
     location.href = 'perfil.html';
   };
 
-  // ---- esqueci a senha: envia o código por e-mail ----
-  async function enviarCodigo(idMsg) {
-    const { data, error } = await db.functions.invoke('recuperar-senha', { body: { acao: 'recuperar', usuario: ctx.usuario } });
-    if (error) { msg(idMsg, 'Não foi possível enviar o e-mail agora. Tente de novo em instantes ou use o código de recuperação.'); return false; }
-    if (!data || !data.enviado) { msg(idMsg, 'Esta conta ainda não tem e-mail confirmado. Use o código de recuperação.'); return false; }
-    ctx.mascarado = data.email || ''; return true;
-  }
-  $('f-esqueci').onsubmit = async e => {
-    e.preventDefault(); msg('m-esqueci', '');
-    ocupado($('b-esqueci'), true);
-    const r = await resolver($('q-id').value);
-    if (r.erro) { ocupado($('b-esqueci'), false, 'Enviar código'); return msg('m-esqueci', r.erro); }
-    ctx.usuario = r.usuario; ctx.email = r.email;
-    const ok = await enviarCodigo('m-esqueci');
-    ocupado($('b-esqueci'), false, 'Enviar código');
-    if (ok) ir('redefinir', 'otp');
-  };
-
-  // ---- nova senha ----
-  const caixas = () => Array.from(document.querySelectorAll('#otp input'));
-  caixas().forEach((c, i, todas) => {
-    c.addEventListener('input', () => {
-      c.value = c.value.replace(/\D/g, '').slice(-1);
-      if (c.value && todas[i + 1]) todas[i + 1].focus();
-    });
-    c.addEventListener('keydown', ev => { if (ev.key === 'Backspace' && !c.value && todas[i - 1]) todas[i - 1].focus(); });
-    c.addEventListener('paste', ev => {
-      const t = (ev.clipboardData.getData('text') || '').replace(/\D/g, '').slice(0, 6); if (!t) return;
-      ev.preventDefault(); t.split('').forEach((d, k) => todas[k].value = d); todas[Math.min(t.length, 5)].focus();
-    });
-  });
-  function contagem() {
-    let s = 60; const el = $('r-reenviar');
-    const pintar = () => {
-      if (s > 0) el.textContent = 'Reenviar código (0:' + String(s).padStart(2, '0') + ')';
-      else el.innerHTML = '<a id="r-reenv">Reenviar código</a>';
-    };
-    pintar(); clearInterval(timer);
-    timer = setInterval(() => { s--; pintar(); if (s <= 0) clearInterval(timer); }, 1000);
-  }
-  document.addEventListener('click', async e => {
-    if (e.target.id !== 'r-reenv') return;
-    msg('m-redefinir', ''); const ok = await enviarCodigo('m-redefinir');
-    if (ok) { msg('m-redefinir', 'Novo código enviado para ' + ctx.mascarado + '.', 'ok'); contagem(); }
-  });
-  function prepararRedefinir(modo) {
-    modoRed = modo === 'rec' ? 'rec' : 'otp';
-    const otp = modoRed === 'otp';
-    $('r-otp-grupo').hidden = !otp; $('r-rec-grupo').hidden = otp; $('r-id-grupo').hidden = otp;
-    $('r-reenviar').hidden = !otp;
-    $('r-sub').textContent = otp ? 'Enviamos um código de 6 dígitos para ' + (ctx.mascarado || 'o seu e-mail') + '. Ele vale por 10 minutos.' : 'Informe o utilizador, o código de recuperação guardado no perfil e a nova senha.';
-    $('r-alt').textContent = otp ? 'Usar código de recuperação' : 'Receber código por e-mail';
-    $('r-alt').onclick = () => otp ? ir('redefinir', 'rec') : ir('esqueci');
-    caixas().forEach(c => c.value = ''); $('r-rec').value = ''; $('r-senha').value = ''; $('r-senha2').value = '';
-    if (otp) { contagem(); caixas()[0].focus(); }
-  }
+  // ---- nova senha: utilizador + código de recuperação ----
   $('f-redefinir').onsubmit = async e => {
     e.preventDefault(); msg('m-redefinir', '');
-    const otp = modoRed === 'otp', s = $('r-senha').value;
-    let usuario = ctx.usuario, email = ctx.email;
-    const cod = otp ? caixas().map(c => c.value).join('') : $('r-rec').value.trim();
-    if (otp && cod.length !== 6) return msg('m-redefinir', 'Digite os 6 dígitos do código.');
-    if (!otp && !cod) return msg('m-redefinir', 'Informe o código de recuperação.');
+    const s = $('r-senha').value, cod = $('r-rec').value.trim();
+    if (!$('r-id').value.trim()) return msg('m-redefinir', 'Informe o utilizador.');
+    if (!cod) return msg('m-redefinir', 'Informe o código de recuperação.');
     const v = senhaValida(s); if (v) return msg('m-redefinir', v);
     if (s !== $('r-senha2').value) return msg('m-redefinir', 'As senhas não coincidem.');
+    const r = resolver($('r-id').value);
+    if (r.erro) return msg('m-redefinir', r.erro);
     ocupado($('b-redefinir'), true);
-    if (!otp) {
-      const r = await resolver($('r-id').value);
-      if (r.erro) { ocupado($('b-redefinir'), false, 'Redefinir senha'); return msg('m-redefinir', r.erro); }
-      usuario = r.usuario; email = r.email;
-    }
-    const { data: ok, error } = otp
-      ? await db.rpc('redefinir_senha_email', { p_usuario: usuario, p_codigo: cod, p_nova: s })
-      : await db.rpc('redefinir_senha', { p_usuario: usuario, p_codigo: cod, p_nova: s });
-    if (error || !ok) { ocupado($('b-redefinir'), false, 'Redefinir senha'); return msg('m-redefinir', 'Código incorreto ou expirado.'); }
-    const { error: e2 } = await db.auth.signInWithPassword({ email, password: s });
+    const { data: ok, error } = await db.rpc('redefinir_senha', { p_usuario: r.usuario, p_codigo: cod, p_nova: s });
+    if (error || !ok) { ocupado($('b-redefinir'), false, 'Redefinir senha'); return msg('m-redefinir', 'Utilizador ou código de recuperação incorretos.'); }
+    const { error: e2 } = await db.auth.signInWithPassword({ email: r.email, password: s });
     if (e2) { ocupado($('b-redefinir'), false, 'Redefinir senha'); ir('entrar'); return msg('m-entrar', 'Senha redefinida! Faça login.', 'ok'); }
     guardarSessao(true);
     location.href = 'perfil.html#recuperacao';

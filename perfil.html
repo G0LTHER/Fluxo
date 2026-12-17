@@ -568,13 +568,6 @@
           </div>
         </div>
 
-        <div class="section-card" style="margin-top: 24px;">
-          <h3>E-mail de recuperação</h3>
-          <p class="subtitle">Usado para redefinir a senha caso você esqueça. Enviamos um código para confirmar.</p>
-          <div id="email-rec-status" style="margin-top:12px;"></div>
-          <div style="margin-top:16px;"><button class="btn" type="button" onclick="abrirEmailRecuperacao(true)">Cadastrar ou alterar e-mail</button></div>
-        </div>
-
         <!-- Área de Exclusão e Logout (Fica dentro de segurança para melhor organização) -->
         <div class="section-card" style="margin-top: 24px; border-color: #fca5a5;">
           <h3 style="color: #ef4444;">Zona de Perigo</h3>
@@ -1046,7 +1039,6 @@ window.addEventListener('DOMContentLoaded', async () => {
   if (['perfil', 'conta', 'pessoas', 'recuperacao', 'aparencia', 'armazenamento'].indexOf(abaPedida) !== -1) mudarAba(abaPedida);
 });
 </script>
-<script src="email-gate.js"></script>
 <script src="mobile.js"></script>
 </body>
 </html>
